@@ -1,0 +1,68 @@
+ECE386/CS372 FINAL PROJECT - ESSENTIAL CHECKLIST & POINTS
+
+CATEGORY CAPS
+Machine Learning: 73 points
+Following Directions: 15 points
+Project Cohesion and Motivation: 15 points
+Maximum total: 103 points; template reports total out of 100.
+
+1. MACHINE LEARNING - MAX 73 POINTS
+- Claim up to 15 rubric items, including stackable add-ons.
+- Specific ML techniques and their point values are in the handout;
+  they are NOT listed in this self-assessment template.
+- Each claim needs: rubric item, points, and a precise evidence pointer
+  (file + lines, notebook results, README section, or video timestamp).
+- Stackable +3-point add-ons each use one of the 15 claim slots.
+- Tiered items: claim only the tier matching your work.
+- One piece of work = one item; use the most specific/highest-value match.
+- Impact claims require a quantitative or qualitative comparison, with
+  the evidence pointer leading directly to that comparison.
+
+2. FOLLOWING DIRECTIONS - MAX 15 POINTS
+Claim every applicable item; no claim-count cap.
+
+3 pts - Self-assessment follows guidelines; <=15 ML claims with evidence.
+1 pt  - SETUP.md: clear, step-by-step installation instructions.
+1 pt  - ATTRIBUTION.md: detailed attribution, including AI generation.
+1 pt  - Accurate requirements.txt or environment.yml.
+1 pt  - README: What it Does (one paragraph).
+1 pt  - README: Quick Start.
+1 pt  - README: Video Links (direct links).
+1 pt  - README: Evaluation.
+1 pt  - README: Individual Contributions (group projects).
+2 pts - Demo video: correct length; non-specialist audience; no code.
+2 pts - Technical walkthrough: correct length; explains code, ML
+        techniques, and key contributions.
+2 pts - Completed reflection in the self-assessment (table value).
+
+3. PROJECT COHESION AND MOTIVATION - MAX 15 POINTS
+Claim every applicable item; no claim-count cap.
+
+3 pts - README states one unified project goal or research question.
+3 pts - Demo explains why the project matters to a nontechnical audience.
+3 pts - Real-world problem or meaningful research question connected
+        to concrete papers or competitions.
+2 pts - Walkthrough shows components working together synergistically.
+2 pts - Clear progression: problem -> approach -> solution -> evaluation.
+2 pts - Design choices explicitly justified in videos or documentation.
+2 pts - Evaluation metrics directly measure the stated objectives.
+2 pts - All major ML components serve the larger project goals.
+2 pts - Clean, readable codebase; no extraneous, stale, or unused files.
+
+REFLECTION - A FEW SENTENCES EACH
+1. What are you most proud of?
+2. Hardest technical challenge, and how did you work through it?
+3. What would you do with another two weeks?
+
+SUBMISSION
+- Include student names, NetIDs, project title, and repository link.
+- Upload completed editable .docx to Gradescope with repository link.
+- Submit the self-assessment as .docx, not PDF.
+
+SCORING INCONSISTENCIES IN THE SOURCE
+- Reflection heading says "3 pts each"; actual checklist row says 2 pts.
+  The checklist above preserves the row's 2-point value.
+- Following Directions rows add to 17 points (16 without the group-only
+  contribution item), but the stated category maximum is 15.
+- Cohesion and Motivation rows add to 21, but the stated maximum is 15.
+- Category maxima sum to 103; the total field is labeled out of 100.

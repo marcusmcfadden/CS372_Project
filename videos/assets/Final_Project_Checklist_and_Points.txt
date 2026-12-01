@@ -21,13 +21,19 @@ SCORING AND CLAIM RULES
 CATEGORY 1: MACHINE LEARNING (MAXIMUM 73 POINTS)
 
 Core ML Fundamentals
-[ ] Modular code design with reusable functions and classes rather than monolithic scripts (3 pts)
-[ ] Implemented proper train/validation/test split with documented split ratios (3 pts)
-[ ] Tracked and visualized training curves showing loss and/or metrics over time (3 pts)
-[ ] Used appropriate data loading with batching and shuffling (PyTorch DataLoader or equivalent) (3 pts)
+[x] Modular code design with reusable functions and classes rather than monolithic scripts (3 pts)
+    Evidence: notebooks/: reusable codec classes and data, training, and evaluation functions.
+[x] Implemented proper train/validation/test split with documented split ratios (3 pts)
+    Evidence: finetuning.ipynb; data/domain_gpu_lr_v1/split_summary.json: disjoint documents; token split 1,500,000/32,768/32,768 (95.81%/2.09%/2.09%).
+[x] Tracked and visualized training curves showing loss and/or metrics over time (3 pts)
+    Evidence: docs/experiments/domain_gpu_lr_v1/: science/books learning-curve PNGs and per-trial training logs.
+[x] Used appropriate data loading with batching and shuffling (PyTorch DataLoader or equivalent) (3 pts)
+    Evidence: finetuning.ipynb: DataLoader batching, seeded training shuffle, and validation without shuffling.
 [ ] Created baseline model for comparison (e.g., constant prediction, random, simple heuristic) (3 pts)
-[ ] Applied regularization techniques to prevent overfitting (at least two of: L1/L2 penalty, dropout, early stopping) (5 pts)
-[ ] Conducted systematic hyperparameter tuning using validation data or cross-validation (evidence: comparison of at least three configurations with documented results) (5 pts)
+[x] Applied regularization techniques to prevent overfitting (at least two of: L1/L2 penalty, dropout, early stopping) (5 pts)
+    Evidence: finetuning.ipynb; GPU config.json: AdamW weight decay 0.01 and early stopping (patience 3).
+[x] Conducted systematic hyperparameter tuning using validation data or cross-validation (evidence: comparison of at least three configurations with documented results) (5 pts)
+    Evidence: docs/experiments/domain_gpu_lr_v1/*_learning_rate_search.csv: three rates per domain; 2e-5 selected for both.
 [ ] Implemented data augmentation appropriate to your data modality (evidence: code + evaluation of impact) (5 pts)
 
 Data Collection, Preprocessing, & Feature Engineering
@@ -39,10 +45,13 @@ Data Collection, Preprocessing, & Feature Engineering
 [ ] Collected or constructed original dataset through substantial engineering effort (e.g., API integration, web scraping, manual annotation/labeling, custom curation) with documented methodology (10 pts)
 
 Model Training & Optimization
-[ ] Used learning rate scheduling (step decay, cosine annealing, warm-up, ReduceLROnPlateau, or similar) (3 pts)
+[x] Used learning rate scheduling (step decay, cosine annealing, warm-up, ReduceLROnPlateau, or similar) (3 pts)
+    Evidence: finetuning.ipynb: get_linear_schedule_with_warmup; warmup fraction 0.05.
 [ ] Applied batch normalization or layer normalization in model architecture (3 pts)
-[ ] Implemented gradient clipping, mixed precision training, or gradient accumulation for training stability/efficiency (3 pts)
-[ ] Trained model using GPU/TPU/CUDA acceleration (3 pts)
+[x] Implemented gradient clipping, mixed precision training, or gradient accumulation for training stability/efficiency (3 pts)
+    Evidence: finetuning.ipynb; GPU config.json: norm clip 1.0, BF16, and eight-step accumulation.
+[x] Trained model using GPU/TPU/CUDA acceleration (3 pts)
+    Evidence: docs/experiments/domain_gpu_lr_v1/config.json and training logs: CUDA, RTX 4070 Laptop GPU.
 [ ] Defined and trained a custom neural network architecture (substantially designed by you, not a pretrained model) using PyTorch or similar framework (5 pts)
 [ ] Compared multiple optimizers (e.g., SGD vs Adam vs AdamW) with documented evaluation (5 pts)
 [ ] Trained or fine-tuned an auxiliary model for the purpose of interpretability (e.g., Sparse Autoencoder, Transcoder) (7 pts)
@@ -69,7 +78,8 @@ Computer Vision
 [ ] Modified/Adapted an image segmentation model by fine-tuning or training on a custom dataset (10 pts)
 
 Natural Language Processing
-[ ] Implemented comprehensive text preprocessing and tokenization pipeline (3 pts)
+[x] Implemented comprehensive text preprocessing and tokenization pipeline (3 pts)
+    Evidence: finetuning.ipynb: tokenization, document filtering, deduplication, capped lengths, chunking, and masked padding.
 [ ] Applied prompt engineering with evaluation of at least three prompt designs (evidence: comparison table of prompt variations and their results) (3 pts)
 [ ] Used sentence embeddings for semantic similarity or retrieval (5 pts)
 [ ] Implemented custom text generation with a sampling strategy (e.g., sampling with temperature, beam search, nucleus sampling) (5 pts)
@@ -77,7 +87,8 @@ Natural Language Processing
 [ ] Modified a language model using Parameter-Efficient Fine-Tuning (PEFT) such as LoRA, adapters, or prefix tuning (+3 pts, stackable on top of fine-tuning item below)
 [ ] Made API calls to state-of-the-art model (GPT-4, Claude, Gemini) with meaningful integration into your system beyond a single isolated call (5 pts)
 [ ] Used a transformer language model for inference (e.g., loaded a pretrained model and generated outputs) (3 pts)
-[ ] Modified/Adapted a transformer language model by fine-tuning for your task (7 pts)
+[x] Modified/Adapted a transformer language model by fine-tuning for your task (7 pts)
+    Evidence: GPU trial training summaries: full SmolLM2 fine-tuning; selected domain losses 2.9749 (science), 3.0582 (books).
 [ ] Applied instruction tuning or supervised fine-tuning (SFT) on a custom instruction-formatted dataset (+3 pts, stackable on top of fine-tuning item above)
 [ ] Built multi-turn conversation system with context management and history tracking (7 pts)
 [ ] Used retrieval-augmented generation through a framework (e.g., LangChain RetrievalQA, LlamaIndex) with integration into your project (5 pts)
@@ -130,10 +141,13 @@ Deployment & Production
 [ ] Deployed model to edge device or embedded system (Raspberry Pi, mobile device, microcontroller) with documented evidence of working deployment (10 pts)
 
 Model Evaluation & Analysis
-[ ] Measured and reported inference time, throughput, or computational efficiency (3 pts)
-[ ] Used at least three distinct and appropriate evaluation metrics for your task (3 pts)
+[x] Measured and reported inference time, throughput, or computational efficiency (3 pts)
+    Evidence: docs/comparisons/Bronckhorst_d5c278fdb3d5_block256/comparison.csv: encode/decode seconds and throughput.
+[x] Used at least three distinct and appropriate evaluation metrics for your task (3 pts)
+    Evidence: comparison.csv: archive saving, encoding throughput, and exact-byte recovery.
 [ ] Performed error analysis with visualization and discussion of failure cases, including analysis of why the model fails and what types of inputs are most challenging (7 pts)
-[ ] Compared multiple model architectures or approaches quantitatively with controlled experimental setup (7 pts)
+[x] Compared multiple model architectures or approaches quantitatively with controlled experimental setup (7 pts)
+    Evidence: comparison.ipynb and saved comparison exports: base/science/books predictors and gzip on the same input with recovery checks.
 [ ] Analyzed model behavior on edge cases or out-of-distribution examples (5 pts)
 [ ] Conducted both qualitative and quantitative evaluation with thoughtful discussion (5 pts)
 [ ] Conducted ablation study systematically varying at least two independent design choices — not just hyperparameter values, but architectural or methodological decisions (e.g., with/without attention, frozen vs. unfrozen backbone, different loss functions) — with controlled comparisons presented in a summary table or figure (7 pts)
@@ -152,7 +166,8 @@ Exceptional Achievements (10 points each)
 [ ] Reproduced quantitative results from published research paper with documented validation (10 pts)
 [ ] Achieved competitive ranking on established benchmark or competition leaderboard (top 25%), or demonstrated superior performance against widely-recognized real world baseline system with documentation (10 pts)
 [ ] Demonstrated improved performance over baseline from published or documented (e.g., preprint, research codebase) research paper, with documentation (10 pts)
-[ ] Processed and successfully trained on exceptionally large dataset (>100K samples for vision, >1M tokens for NLP, >50K episodes for RL) (10 pts)
+[x] Processed and successfully trained on exceptionally large dataset (>100K samples for vision, >1M tokens for NLP, >50K episodes for RL) (10 pts)
+    Evidence: GPU split summary and selected trial summaries: 1.5M training tokens per domain; 3M tokens processed per selected trial.
 [ ] Made substantial novel technical contribution or significant methodological extension beyond existing work (evidence: clear explanation of novelty) (10 pts)
 [ ] Applied RLHF or other preference-based alignment techniques to language models (10 pts)
 [ ] Implemented distributed training across multiple GPUs or machines (10 pts)
@@ -171,14 +186,20 @@ Submission and Self-Assessment (3 points each)
 [ ] Self-assessment submitted that follows guidelines for at most 15 selections in Machine Learning with evidence (note that failing to submit a self-assessment may result in a loss of credit for some overlooked rubric items during grading). (3 pts)
 
 Documentation (1 point each)
-[ ] SETUP.md exists with clear, step-by-step installation instructions (1 pt)
+[x] SETUP.md exists with clear, step-by-step installation instructions (1 pt)
+    Evidence: SETUP.md: Windows environment, kernel selection, CUDA installation, and Jupyter launch steps.
 [ ] ATTRIBUTION.md exists with detailed attributions of all sources including AI-generation information (1 pt)
-[ ] requirements.txt or environment.yml file is included and accurate (1 pt)
-[ ] README.md has What it Does section that describes in one paragraph what your project does (1 pt)
-[ ] README.md has Quick Start section that concisely explains how to run your project (1 pt)
+[x] requirements.txt or environment.yml file is included and accurate (1 pt)
+    Evidence: requirements.txt and environment.yml: core dependency pins and notebook/runtime packages; CUDA setup in SETUP.md.
+[x] README.md has What it Does section that describes in one paragraph what your project does (1 pt)
+    Evidence: README.md, What it Does: project purpose and end-to-end compression workflow.
+[x] README.md has Quick Start section that concisely explains how to run your project (1 pt)
+    Evidence: README.md, Quick Start: installation and baseline, training, and comparison instructions.
 [ ] README.md has Video Links section with direct links to your demo and technical walkthrough videos (1 pt)
-[ ] README.md has Evaluation section that presents any quantitative results, accuracy metrics, or qualitative outcomes from testing (1 pt)
-[ ] README.md has Individual Contributions section for group projects that describes who did what. (1 pt)
+[x] README.md has Evaluation section that presents any quantitative results, accuracy metrics, or qualitative outcomes from testing (1 pt)
+    Evidence: README.md, Evaluation; docs/experiments/ and docs/comparisons/: saved quantitative results.
+[x] README.md has Individual Contributions section for group projects that describes who did what. (1 pt)
+    Evidence: README.md, Individual Contributions: Paul Hletko and Marcus McFadden responsibilities.
 
 Video Submissions (2 points each)
 [ ] Demo video is of the correct length and appropriate for non-specialist audience with no code shown (2 pts)
@@ -191,14 +212,26 @@ CATEGORY 3: PROJECT COHESION AND MOTIVATION (MAXIMUM 15 POINTS)
 This category evaluates whether your project forms a coherent, purposeful whole rather than a disconnected collection of techniques. High scores require that ML components work together synergistically toward a clear, well-motivated goal.
 
 Project Purpose and Motivation (3 points each)
-[ ] README clearly articulates a single, unified project goal or research question (3 pts)
+[x] README clearly articulates a single, unified project goal or research question (3 pts)
+    Evidence: README.md, What it Does: whether domain adaptation improves lossless text compression.
 [ ] Project demo video effectively communicates why the project matters to a non-technical audience in non-technical terms (3 pts)
-[ ] Project addresses a real-world problem or explores a meaningful research question (meaning it should be connected to some concrete research papers or competitions) (3 pts)
+[x] Project addresses a real-world problem or explores a meaningful research question (meaning it should be connected to some concrete research papers or competitions) (3 pts)
+    Evidence: README.md and notebook references: lossless storage; Language Modeling Is Compression and arithmetic-coding research.
 
 Technical Coherence (2 points each)
 [ ] Technical walkthrough demonstrates how components work together synergistically (not just isolated experiments) (2 pts)
-[ ] Project shows clear progression from problem → approach → solution → evaluation (2 pts)
-[ ] Design choices are explicitly justified in videos or documentation (2 pts)
-[ ] Evaluation metrics directly measure the stated project objectives (2 pts)
-[ ] None of the major components awarded rubric item credit in the machine learning category are superfluous to the larger goals of the project (no unrelated “point collecting”) (2 pts)
+[x] Project shows clear progression from problem → approach → solution → evaluation (2 pts)
+    Evidence: README.md; baseline_compression.ipynb -> finetuning.ipynb -> comparison.ipynb and saved results.
+[x] Design choices are explicitly justified in videos or documentation (2 pts)
+    Evidence: README.md: bounded context, matched deterministic decoding, disjoint splits, and shared-model storage assumptions.
+[x] Evaluation metrics directly measure the stated project objectives (2 pts)
+    Evidence: comparison.csv: actual archive sizes and exact recovery directly test lossless compression.
+[x] None of the major components awarded rubric item credit in the machine learning category are superfluous to the larger goals of the project (no unrelated “point collecting”) (2 pts)
+    Evidence: Codec, corpus preparation, fine-tuning, and evaluation all support the domain-compression research question.
 [ ] Clean codebase with readable code and no extraneous, stale, or unused files (2 pts)
+
+REVIEW NOTES
+- Selected: Machine Learning 15 items / 64 points; Following Directions 6 points; Cohesion 14 points (category cap 15).
+- These are evidence-based self-assessment selections, subject to instructor grading; no submission is claimed.
+- Generic preprocessing and fine-tuning items are left unchecked to avoid duplicate claims.
+- Videos, detailed ATTRIBUTION.md, reflection, and formal self-assessment submission remain unverified or incomplete.
