@@ -14,6 +14,15 @@ In VS Code, choose **Select Kernel > Python Environments** in the notebook
 and select this project's `.venv\Scripts\python.exe` (Python 3.12).
 Restart the notebook kernel if it was already running.
 
+For NVIDIA GPU training, install the CUDA build after the requirements:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install "torch==2.14.1+cu130" --index-url https://download.pytorch.org/whl/cu130
+```
+
+Restart the notebook kernel after changing PyTorch. Verify GPU access with
+`import torch; print(torch.cuda.is_available())` in a notebook cell.
+
 To launch JupyterLab without activating the environment:
 
 ```powershell
