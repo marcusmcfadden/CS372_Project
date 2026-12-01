@@ -1,0 +1,18 @@
+{
+  "config": {
+    "budget": 32768,
+    "max_doc_tokens": 4096,
+    "min_chars": 200,
+    "base_commit": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+    "sources": {
+      "science_revision": "636a503e44a3ca1b58e01fb61eab0825cd574de0",
+      "books_revision": "4d28bd77e66947ad3835cf78ed7aaeb4dd87ad8b"
+    },
+    "bucket": null,
+    "seed": 372,
+    "shuffle_buffer": 128,
+    "max_source_documents": 100000
+  },
+  "documents": 8,
+  "tokens": 32768
+}
