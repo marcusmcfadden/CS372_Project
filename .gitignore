@@ -22,3 +22,6 @@ models/**/scheduler*
 # Local validation receipts and notebook safety copies
 *.validated.json
 docs/notebook_backups/
+
+# Large generated training dataset remains local
+data/domain_gpu_lr_v1/books_train.jsonl

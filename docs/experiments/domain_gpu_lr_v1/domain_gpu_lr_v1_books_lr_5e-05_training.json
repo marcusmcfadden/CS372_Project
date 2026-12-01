@@ -1,0 +1,101 @@
+{
+  "domain": "books",
+  "baseline_validation_loss": 3.1948147155344486,
+  "best_trained_validation_loss": 3.0596152991056442,
+  "history": [
+    {
+      "update": 0,
+      "validation_loss": 3.1948147155344486,
+      "training_loss": null,
+      "tokens_seen": 0
+    },
+    {
+      "update": 50,
+      "epoch": 0.1364256480218281,
+      "training_loss": 3.0552802193164825,
+      "validation_loss": 3.1099267043173313,
+      "tokens_seen": 204800,
+      "learning_rate": 4.899713467048711e-05
+    },
+    {
+      "update": 100,
+      "epoch": 0.2728512960436562,
+      "training_loss": 2.960527238874922,
+      "validation_loss": 3.086930114775896,
+      "tokens_seen": 409321,
+      "learning_rate": 4.541547277936963e-05
+    },
+    {
+      "update": 150,
+      "epoch": 0.4092769440654843,
+      "training_loss": 2.955595424227648,
+      "validation_loss": 3.075699009001255,
+      "tokens_seen": 613945,
+      "learning_rate": 4.183381088825215e-05
+    },
+    {
+      "update": 200,
+      "epoch": 0.5457025920873124,
+      "training_loss": 2.937671390319908,
+      "validation_loss": 3.069241553544998,
+      "tokens_seen": 818400,
+      "learning_rate": 3.825214899713467e-05
+    },
+    {
+      "update": 250,
+      "epoch": 0.6821282401091405,
+      "training_loss": 2.91888642462129,
+      "validation_loss": 3.066194511950016,
+      "tokens_seen": 1022985,
+      "learning_rate": 3.467048710601719e-05
+    },
+    {
+      "update": 300,
+      "epoch": 0.8185538881309686,
+      "training_loss": 2.8894573229551317,
+      "validation_loss": 3.062419183552265,
+      "tokens_seen": 1227785,
+      "learning_rate": 3.1088825214899714e-05
+    },
+    {
+      "update": 350,
+      "epoch": 0.9549795361527967,
+      "training_loss": 2.9288874727100542,
+      "validation_loss": 3.059867162257433,
+      "tokens_seen": 1432416,
+      "learning_rate": 2.7507163323782236e-05
+    },
+    {
+      "update": 367,
+      "epoch": 1.0,
+      "training_loss": 2.88097561489452,
+      "validation_loss": 3.0596152991056442,
+      "tokens_seen": 1500000,
+      "learning_rate": 2.6289398280802292e-05
+    },
+    {
+      "update": 400,
+      "epoch": 1.0900409276944065,
+      "training_loss": 2.787644333682295,
+      "validation_loss": 3.064838722348213,
+      "tokens_seen": 1635050,
+      "learning_rate": 2.3925501432664757e-05
+    },
+    {
+      "update": 450,
+      "epoch": 1.2264665757162347,
+      "training_loss": 2.758272388577461,
+      "validation_loss": 3.063971221446991,
+      "tokens_seen": 1839850,
+      "learning_rate": 2.034383954154728e-05
+    },
+    {
+      "update": 500,
+      "epoch": 1.3628922237380627,
+      "training_loss": 2.7480786353349687,
+      "validation_loss": 3.065314583480358,
+      "tokens_seen": 2044650,
+      "learning_rate": 1.67621776504298e-05
+    }
+  ]
+}

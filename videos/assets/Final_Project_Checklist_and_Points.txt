@@ -1,0 +1,204 @@
+FINAL PROJECT CHECKLIST AND POINT VALUES
+Intro to Applied ML
+Source: FInal_Project_Handout.pdf, rubric on pages 7–15.
+
+SCORING AND CLAIM RULES
+- Machine Learning: maximum 73 points.
+- Following Directions: maximum 15 points.
+- Project Cohesion and Motivation: maximum 15 points.
+- The project is scored out of 100; the category caps allow 103 points (103%).
+- Each category offers more available checklist points than its cap.
+- Select up to 15 Machine Learning items. If more are selected, only the first 15 are graded. Choose your strongest items.
+- Stackable add-ons count as separate selections toward the 15-item limit.
+- Following Directions and Project Cohesion: select all applicable items; no selection limit.
+- One piece of work, one item: claim each distinct piece of work under at most one rubric item, plus applicable stackable add-ons. If work fits multiple sections, claim the most specific or highest-value item, not both.
+- For tiered items, claim the tier matching your work; do not claim both tiers of the same item.
+- For each claim, identify evidence in your code, videos, or documentation (file paths/line numbers, notebooks, results, etc.).
+- When evidence of impact is required, provide a quantitative comparison (e.g., metrics with versus without the technique; a table, chart, or documented metrics). Alternatively, provide qualitative examples with and without the technique and discussion, especially for generative models.
+- Submit the self-assessment using the handout's self_assessment_template.docx template.
+
+
+CATEGORY 1: MACHINE LEARNING (MAXIMUM 73 POINTS)
+
+Core ML Fundamentals
+[ ] Modular code design with reusable functions and classes rather than monolithic scripts (3 pts)
+[ ] Implemented proper train/validation/test split with documented split ratios (3 pts)
+[ ] Tracked and visualized training curves showing loss and/or metrics over time (3 pts)
+[ ] Used appropriate data loading with batching and shuffling (PyTorch DataLoader or equivalent) (3 pts)
+[ ] Created baseline model for comparison (e.g., constant prediction, random, simple heuristic) (3 pts)
+[ ] Applied regularization techniques to prevent overfitting (at least two of: L1/L2 penalty, dropout, early stopping) (5 pts)
+[ ] Conducted systematic hyperparameter tuning using validation data or cross-validation (evidence: comparison of at least three configurations with documented results) (5 pts)
+[ ] Implemented data augmentation appropriate to your data modality (evidence: code + evaluation of impact) (5 pts)
+
+Data Collection, Preprocessing, & Feature Engineering
+[ ] Properly normalized or standardized input features/data appropriate to your modality (3 pts)
+[ ] Applied basic preprocessing appropriate to your modality (e.g., image resizing, text tokenization, handling missing values) (3 pts)
+[ ] Implemented preprocessing pipeline addressing at least two substantive data quality challenges (e.g., class imbalance, noisy labels, outlier handling, domain-specific cleaning) with documented evidence of impact on model performance (7 pts)
+[ ] Applied feature engineering (created polynomial features, embeddings, or other derived features) (5 pts)
+[ ] Performed feature selection or dimensionality reduction with justification (5 pts)
+[ ] Collected or constructed original dataset through substantial engineering effort (e.g., API integration, web scraping, manual annotation/labeling, custom curation) with documented methodology (10 pts)
+
+Model Training & Optimization
+[ ] Used learning rate scheduling (step decay, cosine annealing, warm-up, ReduceLROnPlateau, or similar) (3 pts)
+[ ] Applied batch normalization or layer normalization in model architecture (3 pts)
+[ ] Implemented gradient clipping, mixed precision training, or gradient accumulation for training stability/efficiency (3 pts)
+[ ] Trained model using GPU/TPU/CUDA acceleration (3 pts)
+[ ] Defined and trained a custom neural network architecture (substantially designed by you, not a pretrained model) using PyTorch or similar framework (5 pts)
+[ ] Compared multiple optimizers (e.g., SGD vs Adam vs AdamW) with documented evaluation (5 pts)
+[ ] Trained or fine-tuned an auxiliary model for the purpose of interpretability (e.g., Sparse Autoencoder, Transcoder) (7 pts)
+
+Transfer Learning & Pretrained Models
+For items in this section, claim the tier that best matches your work. Do not claim both tiers of the same item.
+[ ] Used a pretrained model as a frozen feature extractor with a custom classifier head (5 pts)
+[ ] Modified/Adapted a pretrained model by fine-tuning it on your dataset (e.g., unfreezing layers, adapting output heads) (5 pts)
+[ ] Successfully adapted a pretrained model across substantially different domains or tasks (e.g., a language model adapted for code generation, an image model adapted to medical imaging) (7 pts)
+
+Computer Vision
+[ ] Used a pretrained vision CNN (e.g., ResNet, EfficientNet) for inference or as a frozen backbone (3 pts)
+[ ] Modified/Adapted a vision CNN by fine-tuning on your dataset (5 pts)
+[ ] Applied comprehensive image augmentation (at least 4 techniques: rotation, flipping, cropping, color jittering, etc.) (5 pts)
+[ ] Processed and trained on substantial image dataset (>10,000 images) (5 pts)
+[ ] Used a vision transformer (ViT, Swin, DINO, etc.) for inference or as a frozen backbone (5 pts)
+[ ] Modified/Adapted a vision transformer by fine-tuning on your dataset (7 pts)
+[ ] Applied contrastive learning or self-supervised learning for vision (7 pts)
+[ ] Used a vision-language model (CLIP, LLaVA, or similar) for multimodal tasks (text-to-image search, zero-shot classification, video understanding) (5 pts)
+[ ] Modified/Adapted a vision-language model by fine-tuning or building custom retrieval/classification pipeline on top of it (10 pts)
+[ ] Used an object detection model (YOLO, Faster R-CNN, DETR) for inference on your data (5 pts)
+[ ] Modified/Adapted an object detection model by fine-tuning or training on a custom dataset (10 pts)
+[ ] Used an image segmentation model for inference on your data (5 pts)
+[ ] Modified/Adapted an image segmentation model by fine-tuning or training on a custom dataset (10 pts)
+
+Natural Language Processing
+[ ] Implemented comprehensive text preprocessing and tokenization pipeline (3 pts)
+[ ] Applied prompt engineering with evaluation of at least three prompt designs (evidence: comparison table of prompt variations and their results) (3 pts)
+[ ] Used sentence embeddings for semantic similarity or retrieval (5 pts)
+[ ] Implemented custom text generation with a sampling strategy (e.g., sampling with temperature, beam search, nucleus sampling) (5 pts)
+[ ] Applied in-context learning with few-shot examples or chain-of-thought prompting (5 pts)
+[ ] Modified a language model using Parameter-Efficient Fine-Tuning (PEFT) such as LoRA, adapters, or prefix tuning (+3 pts, stackable on top of fine-tuning item below)
+[ ] Made API calls to state-of-the-art model (GPT-4, Claude, Gemini) with meaningful integration into your system beyond a single isolated call (5 pts)
+[ ] Used a transformer language model for inference (e.g., loaded a pretrained model and generated outputs) (3 pts)
+[ ] Modified/Adapted a transformer language model by fine-tuning for your task (7 pts)
+[ ] Applied instruction tuning or supervised fine-tuning (SFT) on a custom instruction-formatted dataset (+3 pts, stackable on top of fine-tuning item above)
+[ ] Built multi-turn conversation system with context management and history tracking (7 pts)
+[ ] Used retrieval-augmented generation through a framework (e.g., LangChain RetrievalQA, LlamaIndex) with integration into your project (5 pts)
+[ ] Developed a retrieval-augmented generation system with a custom retrieval pipeline (at least two of: custom chunking strategy, embedding model selection with comparison, reranking, hybrid search) (10 pts)
+
+Generative Models
+[ ] Used a pretrained diffusion model (Stable Diffusion, DALL-E, etc.) for image generation as part of your project (5 pts)
+[ ] Used conditioning controls in a diffusion model (text prompts, ControlNet, inpainting, image-to-image) with meaningful customization beyond default settings (5 pts)
+[ ] Implemented or adapted neural style transfer (5 pts)
+[ ] Modified/Adapted a diffusion model by fine-tuning, training custom LoRA weights, or implementing classifier-free guidance (7 pts)
+[ ] Generated synthetic training data using generative models and demonstrated value (evidence: comparison with/without synthetic data) (7 pts)
+[ ] Applied video generation models (10 pts)
+
+Reinforcement Learning
+[ ] Used Gymnasium (OpenAI Gym) or similar environment API (3 pts)
+[ ] Demonstrated convergence through learning curves and reward plots (3 pts)
+[ ] Developed tabular Q-learning with epsilon-greedy exploration and demonstrated learning (5 pts)
+[ ] Used a Deep Q-Learning agent through a library (e.g., Stable Baselines3) with meaningful configuration and evaluation (5 pts)
+[ ] Developed Deep Q-Learning (DQN) with experience replay and target networks with substantial custom implementation (10 pts)
+[ ] Created custom reward function or custom Gymnasium environment with clear justification for design choices (7 pts)
+[ ] Implemented multi-agent training or self-play for competitive or cooperative environments (10 pts)
+[ ] Used a policy gradient agent (PPO, A2C, etc.) through a library with meaningful configuration and evaluation (5 pts)
+[ ] Developed a policy gradient method (REINFORCE, A2C, PPO) with substantial custom implementation (10 pts)
+[ ] Developed an actor-critic architecture with substantial custom implementation (10 pts)
+
+Speech, Audio, and Other Modalities
+[ ] Implemented cross-modal generation or translation between substantially different modalities (e.g., image-to-audio, text-to-music, video-to-text) (7 pts)
+[ ] Processed and trained on audio data with appropriate preprocessing (spectrograms, MFCCs, etc.) (7 pts)
+[ ] Applied ML to time-series forecasting or anomaly detection (7 pts)
+[ ] Implemented speech recognition system using pretrained or custom models (Whisper, Wav2Vec, etc.) (7 pts)
+[ ] Implemented music generation or audio processing model (7 pts)
+[ ] Applied ML to biological sequences (protein structure, DNA analysis, etc.) (7 pts)
+[ ] Applied ML to robotics, game playing, natural sciences, or other specialized domain not covered above (7 pts)
+[ ] Applied a distinct model architecture specific to these other modalities not otherwise covered in the class (e.g., LSTM for deep temporal modeling) (7 pts)
+
+Advanced System Integration
+[ ] Substantially used a software framework not covered in class (e.g., TensorFlow/Keras, JAX) for core model development or training — not just imported or used for a minor utility (5 pts)
+[ ] Built multi-stage ML pipeline connecting outputs of one model to inputs of another (e.g., vision model to a language model to a text-to-speech model) (7 pts)
+[ ] Used an agentic framework (e.g., LangChain agents, AutoGen) with tool definitions and integration into your project (5 pts)
+[ ] Developed an agentic system with custom planning, execution, or tool-calling logic (10 pts)
+[ ] Implemented real-time ML inference with latency constraints (e.g., live video, streaming audio, interactive applications) (7 pts)
+[ ] Implemented ensemble method combining predictions from at least two distinct models with evidence of impact (7 pts)
+[ ] Implemented online learning, contextual bandit, or adaptive personalization system that updates model predictions or policy based on user interaction feedback during deployment (not just retraining offline), with evidence that system behavior changes appropriately over the interaction history (7 pts)
+[ ] System guardrails against toxicity or inappropriate use employing at least two techniques (e.g., fine-tuning, system prompt, toxicity classifier, etc.) with evidence of impact (7 pts)
+[ ] Designed and implemented custom architecture combining elements from multiple paradigms (e.g., transformer + CNN, attention + RNN) (10 pts)
+
+Deployment & Production
+[ ] Deployed model as functional web application with user interface (10 pts)
+[ ] Implemented production-grade deployment (evidence of at least two considerations such as rate limiting, caching, monitoring, error handling, logging) (10 pts)
+[ ] Deployed model to edge device or embedded system (Raspberry Pi, mobile device, microcontroller) with documented evidence of working deployment (10 pts)
+
+Model Evaluation & Analysis
+[ ] Measured and reported inference time, throughput, or computational efficiency (3 pts)
+[ ] Used at least three distinct and appropriate evaluation metrics for your task (3 pts)
+[ ] Performed error analysis with visualization and discussion of failure cases, including analysis of why the model fails and what types of inputs are most challenging (7 pts)
+[ ] Compared multiple model architectures or approaches quantitatively with controlled experimental setup (7 pts)
+[ ] Analyzed model behavior on edge cases or out-of-distribution examples (5 pts)
+[ ] Conducted both qualitative and quantitative evaluation with thoughtful discussion (5 pts)
+[ ] Conducted ablation study systematically varying at least two independent design choices — not just hyperparameter values, but architectural or methodological decisions (e.g., with/without attention, frozen vs. unfrozen backbone, different loss functions) — with controlled comparisons presented in a summary table or figure (7 pts)
+[ ] Implemented simulation-based evaluation (e.g., backtesting, portfolio simulation, counterfactual replay) to assess model performance in realistic scenarios (7 pts)
+[ ] Interpretable model design or explainability analysis conducted to understand model or prediction task (7 pts)
+[ ] Conducted behavioral, counterfactual, or mechanistic analysis to validate or probe model’s internal reasoning (7 pts)
+[ ] Documented at least two iterations of model improvement driven by evaluation results, showing what you tried, what you measured, what you changed, and how performance improved (5 pts)
+
+Demonstrating Understanding
+These items reward demonstrated understanding of the ML techniques you use, particularly for projects that rely heavily on pretrained models or API calls.
+[ ] In the technical walkthrough, explained the architecture or mechanism of a pretrained model used in the project beyond surface-level description — e.g., walking through how attention works in a transformer you fine-tuned, how the diffusion process works in a model you applied, or how experience replay works in a DQN you trained (3 pts)
+[ ] Documented a design decision where you chose between ML approaches based on technical tradeoffs (e.g., accuracy vs. latency, model size vs. performance, open-source vs. API) with evidence supporting the decision (3 pts)
+[ ] In ATTRIBUTION.md, provided a substantive account of how AI development tools were used in the project, including what was generated, what was modified, and what you had to debug, fix, or substantially rework (3 pts)
+
+Exceptional Achievements (10 points each)
+[ ] Reproduced quantitative results from published research paper with documented validation (10 pts)
+[ ] Achieved competitive ranking on established benchmark or competition leaderboard (top 25%), or demonstrated superior performance against widely-recognized real world baseline system with documentation (10 pts)
+[ ] Demonstrated improved performance over baseline from published or documented (e.g., preprint, research codebase) research paper, with documentation (10 pts)
+[ ] Processed and successfully trained on exceptionally large dataset (>100K samples for vision, >1M tokens for NLP, >50K episodes for RL) (10 pts)
+[ ] Made substantial novel technical contribution or significant methodological extension beyond existing work (evidence: clear explanation of novelty) (10 pts)
+[ ] Applied RLHF or other preference-based alignment techniques to language models (10 pts)
+[ ] Implemented distributed training across multiple GPUs or machines (10 pts)
+
+Solo Project Credit
+[ ] Completed project individually without a partner (10 pts)
+
+Other Contributions Not Captured Above
+[ ] Other: Describe a substantial ML contribution not captured above (3-10 pts, course staff discretion)
+If selecting this item, provide a detailed description of the contribution and a proposed point value (3-10) with justification. Note that course staff will use their judgment in assessing the final point value. This option should be used sparingly for substantial work not covered by other rubric items. If your contribution reasonably fits an existing item, claim that item instead.
+
+CATEGORY 2: FOLLOWING DIRECTIONS (MAXIMUM 15 POINTS)
+This category assesses your adherence to the project requirements and submission guidelines.
+
+Submission and Self-Assessment (3 points each)
+[ ] Self-assessment submitted that follows guidelines for at most 15 selections in Machine Learning with evidence (note that failing to submit a self-assessment may result in a loss of credit for some overlooked rubric items during grading). (3 pts)
+
+Documentation (1 point each)
+[ ] SETUP.md exists with clear, step-by-step installation instructions (1 pt)
+[ ] ATTRIBUTION.md exists with detailed attributions of all sources including AI-generation information (1 pt)
+[ ] requirements.txt or environment.yml file is included and accurate (1 pt)
+[ ] README.md has What it Does section that describes in one paragraph what your project does (1 pt)
+[ ] README.md has Quick Start section that concisely explains how to run your project (1 pt)
+[ ] README.md has Video Links section with direct links to your demo and technical walkthrough videos (1 pt)
+[ ] README.md has Evaluation section that presents any quantitative results, accuracy metrics, or qualitative outcomes from testing (1 pt)
+[ ] README.md has Individual Contributions section for group projects that describes who did what. (1 pt)
+
+Video Submissions (2 points each)
+[ ] Demo video is of the correct length and appropriate for non-specialist audience with no code shown (2 pts)
+[ ] Technical walkthrough is of the correct length and clearly explains code structure, ML techniques, and key contributions (2 pts)
+
+Self-Reflection Submission (3 points each)
+[ ] Completed a reflection on your work (included in the self-assessment document). (3 pts)
+
+CATEGORY 3: PROJECT COHESION AND MOTIVATION (MAXIMUM 15 POINTS)
+This category evaluates whether your project forms a coherent, purposeful whole rather than a disconnected collection of techniques. High scores require that ML components work together synergistically toward a clear, well-motivated goal.
+
+Project Purpose and Motivation (3 points each)
+[ ] README clearly articulates a single, unified project goal or research question (3 pts)
+[ ] Project demo video effectively communicates why the project matters to a non-technical audience in non-technical terms (3 pts)
+[ ] Project addresses a real-world problem or explores a meaningful research question (meaning it should be connected to some concrete research papers or competitions) (3 pts)
+
+Technical Coherence (2 points each)
+[ ] Technical walkthrough demonstrates how components work together synergistically (not just isolated experiments) (2 pts)
+[ ] Project shows clear progression from problem → approach → solution → evaluation (2 pts)
+[ ] Design choices are explicitly justified in videos or documentation (2 pts)
+[ ] Evaluation metrics directly measure the stated project objectives (2 pts)
+[ ] None of the major components awarded rubric item credit in the machine learning category are superfluous to the larger goals of the project (no unrelated “point collecting”) (2 pts)
+[ ] Clean codebase with readable code and no extraneous, stale, or unused files (2 pts)

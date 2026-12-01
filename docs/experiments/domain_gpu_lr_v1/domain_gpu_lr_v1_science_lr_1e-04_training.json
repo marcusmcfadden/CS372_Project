@@ -1,0 +1,45 @@
+{
+  "domain": "science",
+  "baseline_validation_loss": 3.051493575956556,
+  "best_trained_validation_loss": 3.004628803479136,
+  "history": [
+    {
+      "update": 0,
+      "validation_loss": 3.051493575956556,
+      "training_loss": null,
+      "tokens_seen": 0
+    },
+    {
+      "update": 50,
+      "epoch": 0.0963623223319682,
+      "training_loss": 3.022076621634148,
+      "validation_loss": 3.004628803479136,
+      "tokens_seen": 146444,
+      "learning_rate": 9.80392156862745e-05
+    },
+    {
+      "update": 100,
+      "epoch": 0.1927246446639364,
+      "training_loss": 2.9951108463385796,
+      "validation_loss": 3.0081816967285704,
+      "tokens_seen": 289165,
+      "learning_rate": 9.503546099290782e-05
+    },
+    {
+      "update": 150,
+      "epoch": 0.2890869669959046,
+      "training_loss": 2.934803949310635,
+      "validation_loss": 3.0062924853918958,
+      "tokens_seen": 436485,
+      "learning_rate": 8.996960486322189e-05
+    },
+    {
+      "update": 200,
+      "epoch": 0.3854492893278728,
+      "training_loss": 2.956764546488424,
+      "validation_loss": 3.0080932496348396,
+      "tokens_seen": 582401,
+      "learning_rate": 8.490374873353597e-05
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "selection_metric": "best_trained_validation_loss",
+  "baseline": "C:\\Users\\Marcus\\VS_Projects\\CS372_Project\\models\\SmolLM2-135M",
+  "science": "C:\\Users\\Marcus\\VS_Projects\\CS372_Project\\models\\domain_gpu_lr_v1_science_lr_2e-05",
+  "books": "C:\\Users\\Marcus\\VS_Projects\\CS372_Project\\models\\domain_gpu_lr_v1_books_lr_2e-05",
+  "science_completed": true,
+  "books_completed": true,
+  "learning_rates": {
+    "science": 2e-05,
+    "books": 2e-05
+  }
+}

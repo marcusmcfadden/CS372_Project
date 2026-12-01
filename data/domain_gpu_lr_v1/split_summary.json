@@ -1,0 +1,30 @@
+{
+  "science": {
+    "train": {
+      "documents": 5375,
+      "target_tokens": 1500000
+    },
+    "validation": {
+      "documents": 109,
+      "target_tokens": 32768
+    },
+    "test": {
+      "documents": 110,
+      "target_tokens": 32768
+    }
+  },
+  "books": {
+    "train": {
+      "documents": 370,
+      "target_tokens": 1500000
+    },
+    "validation": {
+      "documents": 8,
+      "target_tokens": 32768
+    },
+    "test": {
+      "documents": 8,
+      "target_tokens": 32768
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "base": {
+    "model_id": "HuggingFaceTB/SmolLM2-135M",
+    "requested_revision": "main",
+    "commit": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2"
+  },
+  "run_name": "domain_gpu_lr_v1",
+  "seed": 372,
+  "device": "cuda",
+  "train_tokens_per_epoch": 1500000,
+  "validation_tokens": 32768,
+  "test_tokens": 32768,
+  "epochs": 2,
+  "learning_rates": [
+    2e-05,
+    5e-05,
+    0.0001
+  ],
+  "selection_domains": [
+    "science",
+    "books"
+  ],
+  "selection_metric": "best_trained_validation_loss",
+  "gpu_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "weight_decay": 0.01,
+  "warmup_fraction": 0.05,
+  "batch_size": 2,
+  "accumulation_steps": 8,
+  "max_grad_norm": 1.0,
+  "eval_every_updates": 50,
+  "early_stopping_patience": 3,
+  "bf16": true,
+  "tokens_per_block": 256,
+  "max_tokens_per_document": 4096,
+  "min_document_chars": 200,
+  "shuffle_buffer": 128,
+  "max_source_documents": 100000,
+  "sources": {
+    "science_revision": "636a503e44a3ca1b58e01fb61eab0825cd574de0",
+    "books_revision": "4d28bd77e66947ad3835cf78ed7aaeb4dd87ad8b"
+  },
+  "torch": "2.14.1+cu130",
+  "transformers": "4.57.1",
+  "numpy": "1.26.4",
+  "python": "3.12.10"
+}

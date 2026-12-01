@@ -1,0 +1,4 @@
+domain,learning_rate,validation_loss,perplexity,training_seconds,updates,training_tokens_seen,model_dir
+books,2e-05,3.058176878839731,21.288709863693732,1982.3230002000346,734,3000000,C:\Users\Marcus\VS_Projects\CS372_Project\models\domain_gpu_lr_v1_books_lr_2e-05
+books,5e-05,3.0596152991056442,21.319354009693434,687.8576812999672,500,2044650,C:\Users\Marcus\VS_Projects\CS372_Project\models\domain_gpu_lr_v1_books_lr_5e-05
+books,0.0001,3.074040398001671,21.629116606373785,692.4113260000013,500,2044650,C:\Users\Marcus\VS_Projects\CS372_Project\models\domain_gpu_lr_v1_books_lr_1e-04

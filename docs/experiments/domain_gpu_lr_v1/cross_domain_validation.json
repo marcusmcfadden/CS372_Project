@@ -1,0 +1,17 @@
+[
+  {
+    "model": "base",
+    "science_validation_loss": 3.051493575956556,
+    "books_validation_loss": 3.1948147155344486
+  },
+  {
+    "model": "science",
+    "science_validation_loss": 2.9749419325962663,
+    "books_validation_loss": 3.2150067426264286
+  },
+  {
+    "model": "books",
+    "science_validation_loss": 3.1159856771482737,
+    "books_validation_loss": 3.058176878839731
+  }
+]

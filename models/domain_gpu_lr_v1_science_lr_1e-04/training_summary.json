@@ -1,0 +1,87 @@
+{
+  "domain": "science",
+  "model_dir": "C:\\Users\\Marcus\\VS_Projects\\CS372_Project\\models\\domain_gpu_lr_v1_science_lr_1e-04",
+  "baseline_validation_loss": 3.051493575956556,
+  "best_trained_validation_loss": 3.004628803479136,
+  "reloaded_validation_loss": 3.004628803479136,
+  "updates": 200,
+  "training_tokens_seen": 582401,
+  "training_seconds": 1124.6934772999957,
+  "base": {
+    "model_id": "HuggingFaceTB/SmolLM2-135M",
+    "requested_revision": "main",
+    "commit": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2"
+  },
+  "settings": {
+    "base": {
+      "model_id": "HuggingFaceTB/SmolLM2-135M",
+      "requested_revision": "main",
+      "commit": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2"
+    },
+    "seed": 372,
+    "device": "cuda",
+    "bf16": true,
+    "train_budget": 1500000,
+    "val_budget": 32768,
+    "epochs": 2,
+    "lr": 0.0001,
+    "weight_decay": 0.01,
+    "batch": 2,
+    "accumulation": 8,
+    "warmup": 0.05,
+    "clip": 1.0,
+    "eval_every": 50,
+    "patience": 3,
+    "block": 256,
+    "max_doc": 4096,
+    "min_chars": 200,
+    "shuffle_buffer": 128,
+    "sources": {
+      "science_revision": "636a503e44a3ca1b58e01fb61eab0825cd574de0",
+      "books_revision": "4d28bd77e66947ad3835cf78ed7aaeb4dd87ad8b"
+    },
+    "torch": "2.14.1+cu130",
+    "transformers": "4.57.1",
+    "gpu_name": "NVIDIA GeForce RTX 4070 Laptop GPU"
+  },
+  "history": [
+    {
+      "update": 0,
+      "validation_loss": 3.051493575956556,
+      "training_loss": null,
+      "tokens_seen": 0
+    },
+    {
+      "update": 50,
+      "epoch": 0.0963623223319682,
+      "training_loss": 3.022076621634148,
+      "validation_loss": 3.004628803479136,
+      "tokens_seen": 146444,
+      "learning_rate": 9.80392156862745e-05
+    },
+    {
+      "update": 100,
+      "epoch": 0.1927246446639364,
+      "training_loss": 2.9951108463385796,
+      "validation_loss": 3.0081816967285704,
+      "tokens_seen": 289165,
+      "learning_rate": 9.503546099290782e-05
+    },
+    {
+      "update": 150,
+      "epoch": 0.2890869669959046,
+      "training_loss": 2.934803949310635,
+      "validation_loss": 3.0062924853918958,
+      "tokens_seen": 436485,
+      "learning_rate": 8.996960486322189e-05
+    },
+    {
+      "update": 200,
+      "epoch": 0.3854492893278728,
+      "training_loss": 2.956764546488424,
+      "validation_loss": 3.0080932496348396,
+      "tokens_seen": 582401,
+      "learning_rate": 8.490374873353597e-05
+    }
+  ]
+}
