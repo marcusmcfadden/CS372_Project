@@ -1,0 +1,24 @@
+# Converted from environment.yml. Use Python 3.11.
+# Install with: python -m pip install -r requirements.txt
+# Set these environment variables before importing Transformers:
+# USE_TORCH=1, USE_TF=0, USE_FLAX=0
+# Conda channels and environment variables are not pip requirements.
+
+pip>=24
+
+# Keep the core stack consistent across devices and with the GPU study.
+# PyTorch's platform wheel determines GPU support.
+torch==2.14.1
+transformers==4.57.1
+tokenizers==0.22.2
+huggingface-hub>=0.34,<1
+safetensors>=0.4.3,<1
+
+# Avoid the NumPy 2 / optional-backend conflict encountered in the notebooks.
+numpy==1.26.4
+matplotlib>=3.8,<4
+requests>=2.32,<3
+tqdm>=4.66,<5
+jupyterlab>=4,<5
+ipykernel>=6.29,<7
+ipywidgets>=8,<9
