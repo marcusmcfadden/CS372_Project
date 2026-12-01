@@ -1,0 +1,62 @@
+{
+  "domain": "science",
+  "model_dir": "/Users/pqhletko/VSCode/CS372/CS372_Project/notebooks/neural_compression_demo/models/domain_ft_v1_science",
+  "baseline_validation_loss": 3.070906426291913,
+  "best_trained_validation_loss": 3.0384315060218796,
+  "reloaded_validation_loss": 3.0384315060218796,
+  "updates": 23,
+  "training_tokens_seen": 32768,
+  "training_seconds": 145.75555166600043,
+  "base": {
+    "model_id": "HuggingFaceTB/SmolLM2-135M",
+    "requested_revision": "main",
+    "commit": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2"
+  },
+  "settings": {
+    "base": {
+      "model_id": "HuggingFaceTB/SmolLM2-135M",
+      "requested_revision": "main",
+      "commit": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2"
+    },
+    "seed": 372,
+    "device": "cpu",
+    "bf16": false,
+    "train_budget": 32768,
+    "val_budget": 4096,
+    "epochs": 1,
+    "lr": 5e-05,
+    "weight_decay": 0.01,
+    "batch": 1,
+    "accumulation": 8,
+    "warmup": 0.05,
+    "clip": 1.0,
+    "eval_every": 50,
+    "patience": 3,
+    "block": 256,
+    "max_doc": 4096,
+    "min_chars": 200,
+    "shuffle_buffer": 128,
+    "sources": {
+      "science_revision": "636a503e44a3ca1b58e01fb61eab0825cd574de0",
+      "books_revision": "4d28bd77e66947ad3835cf78ed7aaeb4dd87ad8b"
+    },
+    "torch": "2.15.0",
+    "transformers": "4.57.1"
+  },
+  "history": [
+    {
+      "update": 0,
+      "validation_loss": 3.070906426291913,
+      "training_loss": null,
+      "tokens_seen": 0
+    },
+    {
+      "update": 23,
+      "epoch": 1.0,
+      "training_loss": 2.9440074902158813,
+      "validation_loss": 3.0384315060218796,
+      "tokens_seen": 32768,
+      "learning_rate": 0.0
+    }
+  ]
+}

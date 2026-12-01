@@ -1,0 +1,9 @@
+# Preserve the exact bytes used to verify lossless compression.
+data/inputs/** -text
+data/**/*.jsonl -text
+*_recovered.txt -text -whitespace
+docs/outputs/recovered.txt -text -whitespace
+*.nlac binary
+
+# Exported tables use consistent line endings across Windows and macOS.
+*.csv text eol=lf

@@ -1,0 +1,21 @@
+{
+  "domain": "science",
+  "baseline_validation_loss": 3.070906426291913,
+  "best_trained_validation_loss": 3.0384315060218796,
+  "history": [
+    {
+      "update": 0,
+      "validation_loss": 3.070906426291913,
+      "training_loss": null,
+      "tokens_seen": 0
+    },
+    {
+      "update": 23,
+      "epoch": 1.0,
+      "training_loss": 2.9440074902158813,
+      "validation_loss": 3.0384315060218796,
+      "tokens_seen": 32768,
+      "learning_rate": 0.0
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "domain": "books",
+  "baseline_validation_loss": 3.3114922791719437,
+  "best_trained_validation_loss": 3.251534402370453,
+  "history": [
+    {
+      "update": 0,
+      "validation_loss": 3.3114922791719437,
+      "training_loss": null,
+      "tokens_seen": 0
+    },
+    {
+      "update": 16,
+      "epoch": 1.0,
+      "training_loss": 2.8944033747538924,
+      "validation_loss": 3.251534402370453,
+      "tokens_seen": 32768,
+      "learning_rate": 0.0
+    }
+  ]
+}
