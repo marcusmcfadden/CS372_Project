@@ -24,3 +24,7 @@ variables:
   USE_TORCH: "1"
   USE_TF: "0"
   USE_FLAX: "0"
+
+# conda env create -f environment.yml
+# conda activate cs372-compression
+# python -m ipykernel install --user --name cs372-compression --display-name "Python (CS372 Compression)"
