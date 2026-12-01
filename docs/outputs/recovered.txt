@@ -1,0 +1,1 @@
+Language models predict the next token from the preceding text. A good prediction model can also be used to compress text losslessly. This notebook turns predictions into bits and then recovers the original text.
