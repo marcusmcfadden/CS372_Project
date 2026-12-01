@@ -8,17 +8,17 @@ The project investigates whether adapting a small language model to a text domai
 
 ### Project files
 
-| File or directory | Purpose and current status |
-| --- | --- |
-| [baseline_compression.ipynb](notebooks/baseline_compression.ipynb) | Base-model download, arithmetic codec, archive construction, round-trip demonstration, and correctness checks. |
-| [finetuning.ipynb](notebooks/finetuning.ipynb) | Corpus preparation, independent full fine-tuning, checkpoint selection, learning curves, and cross-domain validation. |
-| [comparison.ipynb](notebooks/comparison.ipynb) | Local three-model comparison, exact-byte verification, gzip reference, and exported results. |
-| `notebooks/Bronckhorst.txt` | Default comparison input. Source, domain, and held-out status: **[TODO]**. |
-| `notebooks/Harry Potter and the Sorcerer's Stone.txt` | Additional supplied text. No compression results for this file appear in the supplied notebook outputs. Provenance and permitted use: **[TODO]**. |
-| `environment.yml` | Empty; reproducible Conda specification: **[TODO]**. |
-| `SETUP.md` | Placeholder; setup instructions are provided below. |
-| `ATTRIBUTION.md` | Placeholder; complete assistance and source attribution: **[TODO]**. |
-| `data/`, `docs/`, `models/`, `src/`, `videos/` | Present but contain no supplied project files. The implementation lives in the notebooks. |
+| File or directory                                                 | Purpose and current status                                                                                                                              |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [baseline_compression.ipynb](notebooks/baseline_compression.ipynb) | Base-model download, arithmetic codec, archive construction, round-trip demonstration, and correctness checks.                                          |
+| [finetuning.ipynb](notebooks/finetuning.ipynb)                     | Corpus preparation, independent full fine-tuning, checkpoint selection, learning curves, and cross-domain validation.                                   |
+| [comparison.ipynb](notebooks/comparison.ipynb)                     | Local three-model comparison, exact-byte verification, gzip reference, and exported results.                                                            |
+| `notebooks/Bronckhorst.txt`                                     | Default comparison input. Source, domain, and held-out status: **[TODO]**.                                                                        |
+| `notebooks/Harry Potter and the Sorcerer's Stone.txt`           | Additional supplied text. No compression results for this file appear in the supplied notebook outputs. Provenance and permitted use: **[TODO]**. |
+| `environment.yml`                                               | Empty; reproducible Conda specification: **[TODO]**.                                                                                              |
+| `SETUP.md`                                                      | Placeholder; setup instructions are provided below.                                                                                                     |
+| `ATTRIBUTION.md`                                                | Placeholder; complete assistance and source attribution: **[TODO]**.                                                                              |
+| `data/`, `docs/`, `models/`, `src/`, `videos/`          | Present but contain no supplied project files. The implementation lives in the notebooks.                                                               |
 
 ### How prediction becomes compression
 
@@ -41,18 +41,18 @@ A receiver must already have the matching checkpoint, tokenizer, codec, and nume
 
 ### 1. Prepare Python and Jupyter
 
-Use a separate Python 3.11 environment; the baseline recommends Python 3.10-3.12. From the repository root, the following PowerShell commands create a local environment and launch Jupyter in the directory containing the notebooks and sample text files:
+Use a separate Python 3.11 or 3.12 environment. The pinned NumPy version does not support Python 3.13 or newer. See [SETUP.md](SETUP.md) for Windows details. From the repository root, the following PowerShell commands create a local environment and launch Jupyter in the directory containing the notebooks and sample text files:
 
 ```powershell
 py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
-.\.venv\Scripts\python.exe -m pip install jupyterlab ipykernel "torch>=2.6,<3" "transformers==4.57.1" "huggingface_hub>=0.34,<1" "numpy>=1.26,<2" "requests>=2.32,<3" "tqdm>=4.66,<5" "matplotlib>=3.8,<4"
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m ipykernel install --user --name cs372-compression --display-name "CS372 Compression"
 Set-Location notebooks
 ..\.venv\Scripts\python.exe -m jupyter lab
 ```
 
-Select the **CS372 Compression** kernel. These commands collect the dependencies declared in the notebooks; they are not a verified lockfile. `environment.yml` is currently empty, so it cannot recreate the environment.
+Select the **CS372 Compression** kernel, or select the project's `.venv` Python environment directly in VS Code. `requirements.txt` supplies the pip dependencies; `environment.yml` supplies a Conda environment using Python 3.11. Transitive dependencies are not fully locked.
 
 The first model and corpus downloads require internet access. Plan for several GB of disk and a few GB of available RAM/VRAM. A GPU is optional for the codec and helpful for substantive training. CUDA setup and exact machine specifications: **[TODO: document the training machine and GPU installation used]**.
 
@@ -79,14 +79,14 @@ Check for the exact-recovery `PASS` message. After a complete download, `OFFLINE
 
 Open `finetuning.ipynb` using the same working directory. Run its imports before settings, retain `RUN_NAME = "domain_ft_v1"` to match the comparison defaults, and execute the remaining cells in order.
 
-| Setting | CUDA default | CPU default |
-| --- | --- | --- |
-| Training tokens per domain per epoch | 1,000,000 | 32,768 |
-| Validation tokens per domain | 32,768 | 4,096 |
-| Cached test tokens per domain | 32,768 | 4,096 |
-| Epochs | 2 | 1 |
-| Batch size | 2 | 1 |
-| Gradient accumulation | 8 microbatches | 8 microbatches |
+| Setting                              | CUDA default   | CPU default    |
+| ------------------------------------ | -------------- | -------------- |
+| Training tokens per domain per epoch | 1,000,000      | 32,768         |
+| Validation tokens per domain         | 32,768         | 4,096          |
+| Cached test tokens per domain        | 32,768         | 4,096          |
+| Epochs                               | 2              | 1              |
+| Batch size                           | 2              | 1              |
+| Gradient accumulation                | 8 microbatches | 8 microbatches |
 
 Both configurations use learning rate `5e-5`, weight decay `0.01`, warmup fraction `0.05`, gradient clipping `1.0`, seed `372`, and blocks of up to 256 target tokens. Validation runs every 50 optimizer updates and at epoch boundaries; early stopping follows three evaluations without improvement. CPU defaults are a pipeline smoke test.
 
@@ -111,28 +111,28 @@ Run the notebook in order after dependencies are installed. No model download or
 
 Outputs are saved under `neural_compression_demo/comparisons/<safe-name>_<hash-prefix>_block256/`:
 
-| Output | Contents |
-| --- | --- |
-| `baseline.nlac`, `fiction.nlac`, `science.nlac` | Model-specific binary archives. |
-| `<model>_recovered.txt` | Reconstructed UTF-8 bytes for each model. |
-| `comparison.csv` | Tabular metrics. |
-| `comparison.json` | Results, input hash, model identities, runtime, and gzip measurements. |
-| `comparison.png` | Size and timing visualization. |
-| `reference.txt.gz` | Verified gzip reference stream. |
+| Output                                                | Contents                                                               |
+| ----------------------------------------------------- | ---------------------------------------------------------------------- |
+| `baseline.nlac`, `fiction.nlac`, `science.nlac` | Model-specific binary archives.                                        |
+| `<model>_recovered.txt`                             | Reconstructed UTF-8 bytes for each model.                              |
+| `comparison.csv`                                    | Tabular metrics.                                                       |
+| `comparison.json`                                   | Results, input hash, model identities, runtime, and gzip measurements. |
+| `comparison.png`                                    | Size and timing visualization.                                         |
+| `reference.txt.gz`                                  | Verified gzip reference stream.                                        |
 
 Rerunning the same output directory replaces result files. Start with a few hundred words: decoding requires one sequential neural prediction per token, and the file is never silently truncated. The optional `RUN_INDEPENDENT_DECODE` cell demonstrates decoding without the source text or comparison results.
 
 ### Troubleshooting
 
-| Symptom | Action |
-| --- | --- |
-| `torch` is undefined in baseline device selection | Apply the cell-order workaround above. |
-| Transformers reports cached TensorFlow/JAX backends | Restart the kernel and run backend settings before importing Transformers. |
-| NumPy/TensorFlow binary compatibility errors | Use the isolated environment and notebook NumPy constraint; restart after installation. |
-| Missing local checkpoint in comparison | Complete baseline download and both training runs, or correct `MODEL_PATHS`. |
-| Files save in unexpected folders | Check `Path.cwd()` and make `WORK_DIR` absolute if needed. All notebooks must resolve the same workspace. |
-| Partial training output or mismatched saved settings | Choose a new run name, or move the partial output aside before restarting that domain. |
-| Checkpoint/runtime mismatch while decoding | Restore the checkpoint, tokenizer, and numerical environment used to encode the archive. |
+| Symptom                                              | Action                                                                                                        |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `torch` is undefined in baseline device selection  | Apply the cell-order workaround above.                                                                        |
+| Transformers reports cached TensorFlow/JAX backends  | Restart the kernel and run backend settings before importing Transformers.                                    |
+| NumPy/TensorFlow binary compatibility errors         | Use the isolated environment and notebook NumPy constraint; restart after installation.                       |
+| Missing local checkpoint in comparison               | Complete baseline download and both training runs, or correct `MODEL_PATHS`.                                |
+| Files save in unexpected folders                     | Check `Path.cwd()` and make `WORK_DIR` absolute if needed. All notebooks must resolve the same workspace. |
+| Partial training output or mismatched saved settings | Choose a new run name, or move the partial output aside before restarting that domain.                        |
+| Checkpoint/runtime mismatch while decoding           | Restore the checkpoint, tokenizer, and numerical environment used to encode the archive.                      |
 
 ## Video Links
 
@@ -153,15 +153,15 @@ The recorded comparison input is **11,091 bytes and 2,970 tokens**. The current 
 
 The saved baseline output reconstructs its 212-byte, 39-token paragraph exactly:
 
-| Measurement | Saved result |
-| --- | ---: |
-| Original UTF-8 | 212 bytes |
-| Neural payload | 29 bytes |
-| Metadata and framing | 709 bytes |
-| Complete neural archive | 738 bytes |
-| gzip stream | 155 bytes |
+| Measurement                          |      Saved result |
+| ------------------------------------ | ----------------: |
+| Original UTF-8                       |         212 bytes |
+| Neural payload                       |          29 bytes |
+| Metadata and framing                 |         709 bytes |
+| Complete neural archive              |         738 bytes |
+| gzip stream                          |         155 bytes |
 | Shared model weights, excluded above | 269,060,552 bytes |
-| Encode / decode | 2.155 s / 2.206 s |
+| Encode / decode                      | 2.155 s / 2.206 s |
 
 The small payload does not make this a small complete archive: metadata causes expansion to about 3.48 times the input. The saved arithmetic-coder test reports **16 passing round trips**. Additional neural edge cases, context-reset checks, and corruption detection exist behind `RUN_NEURAL_CHECKS = False`; no passing output for those optional tests is supplied.
 
@@ -169,11 +169,11 @@ The small payload does not make this a small complete archive: metadata causes e
 
 The saved corpus preparation output reports 1,000,000 training tokens and 32,768 validation/test tokens per domain. It lists 3,600/109/110 science documents and 247/8/8 books documents for train/validation/test. These are sampled subsets, not the complete corpora.
 
-| Model | Science validation loss | Books validation loss |
-| --- | ---: | ---: |
-| Base | 3.0510 | 3.1944 |
-| Science specialist | **2.9838** | 3.2280 |
-| Books specialist | 3.1329 | **3.0659** |
+| Model              | Science validation loss | Books validation loss |
+| ------------------ | ----------------------: | --------------------: |
+| Base               |                  3.0510 |                3.1944 |
+| Science specialist |        **2.9838** |                3.2280 |
+| Books specialist   |                  3.1329 |      **3.0659** |
 
 Loss is token-weighted next-token cross entropy in nats/token; lower is better. The saved within-domain perplexities improve from **21.14 to 19.76** for science and **24.40 to 21.45** for books. Each specialist regresses on the other validation domain, which is consistent with specialization and transfer costs. These validation subsets select checkpoints and are not final held-out test results.
 
@@ -181,12 +181,12 @@ Loss is token-weighted next-token cross entropy in nats/token; lower is better. 
 
 All neural rows process the same recorded 11,091-byte input and pass exact-byte recovery. The default block size is 256 tokens.
 
-| Predictor | Payload bytes | Full archive bytes | Payload reduction vs. base | Encode seconds | Decode seconds | Exact recovery |
-| --- | ---: | ---: | ---: | ---: | ---: | --- |
-| Base | **1,790** | **2,430** | 0.00% | 165.81 | 165.93 | Yes |
-| Books (`fiction`) | 1,806 | 2,445 | -0.89% | 169.44 | 169.83 | Yes |
-| Science | 1,803 | 2,442 | -0.73% | 169.87 | 169.72 | Yes |
-| gzip reference | N/A | 5,141 | N/A | [TODO: exported timing unavailable] | [TODO: exported timing unavailable] | Yes |
+| Predictor           |   Payload bytes | Full archive bytes | Payload reduction vs. base |                      Encode seconds |                      Decode seconds | Exact recovery |
+| ------------------- | --------------: | -----------------: | -------------------------: | ----------------------------------: | ----------------------------------: | -------------- |
+| Base                | **1,790** |    **2,430** |                      0.00% |                              165.81 |                              165.93 | Yes            |
+| Books (`fiction`) |           1,806 |              2,445 |                     -0.89% |                              169.44 |                              169.83 | Yes            |
+| Science             |           1,803 |              2,442 |                     -0.73% |                              169.87 |                              169.72 | Yes            |
+| gzip reference      |             N/A |              5,141 |                        N/A | [TODO: exported timing unavailable] | [TODO: exported timing unavailable] | Yes            |
 
 Example saved console output:
 
@@ -215,15 +215,15 @@ Comparison timings include tokenization for encoding and parsing/reconstruction 
 
 ### Missing evaluation and remaining limitations
 
-| Item | Status |
-| --- | --- |
-| Final held-out science/books test scores | **[TODO: score cached test subsets and report results]** |
-| Multiple independent test documents per domain | **[TODO: supply representative documents and aggregate results]** |
-| Three-configuration hyperparameter study | **[TODO: run and document additional configurations]** |
-| Repeated timing trials and variability | **[TODO]** |
-| Exact CPU/GPU model, RAM/VRAM, and training duration | **[TODO]** |
-| Complete run exports, manifests, checkpoint versions, and input hashes | **[TODO]** |
-| Comparison chart or screenshots committed to the repository | **[TODO: export and add comparison.png and learning_curves.png]** |
+| Item                                                                   | Status                                                                  |
+| ---------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| Final held-out science/books test scores                               | **[TODO: score cached test subsets and report results]**          |
+| Multiple independent test documents per domain                         | **[TODO: supply representative documents and aggregate results]** |
+| Three-configuration hyperparameter study                               | **[TODO: run and document additional configurations]**            |
+| Repeated timing trials and variability                                 | **[TODO]**                                                        |
+| Exact CPU/GPU model, RAM/VRAM, and training duration                   | **[TODO]**                                                        |
+| Complete run exports, manifests, checkpoint versions, and input hashes | **[TODO]**                                                        |
+| Comparison chart or screenshots committed to the repository            | **[TODO: export and add comparison.png and learning_curves.png]** |
 
 Deduplication does not detect near duplicates or overlap with base-model pretraining. The held-out status of the default comparison document has not been established. PG-19 is not fiction-only, and no results support claims about all books, all scientific text, or large-scale deployment. Sequential CPU inference is slow; full-book comparisons can take substantial time. The archive format is experimental and depends on matched numerical behavior.
 
@@ -231,11 +231,10 @@ Deduplication does not detect near duplicates or overlap with base-model pretrai
 
 Contributor names and task assignments are not established by the supplied files.
 
-| Team member | Contributions |
-| --- | --- |
-| [TODO: name] | [TODO: implementation, data preparation, training, evaluation, documentation, and/or video responsibilities] |
-| [TODO: name] | [TODO: responsibilities] |
-| [TODO: additional members if applicable] | [TODO: responsibilities] |
+| Team member     | Contributions                                                                                                |
+| --------------- | ------------------------------------------------------------------------------------------------------------ |
+| Paul Hletko     | [TODO: implementation, data preparation, training, evaluation, documentation, and/or video responsibilities] |
+| Marcus McFadden | [TODO: responsibilities]                                                                                     |
 
 ### AI assistance and source attribution
 

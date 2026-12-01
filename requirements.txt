@@ -1,4 +1,4 @@
-# Converted from environment.yml. Use Python 3.11.
+# Converted from environment.yml. Use Python 3.11 or 3.12 (not 3.13+).
 # Install with: python -m pip install -r requirements.txt
 # Set these environment variables before importing Transformers:
 # USE_TORCH=1, USE_TF=0, USE_FLAX=0
