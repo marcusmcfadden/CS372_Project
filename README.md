@@ -1,6 +1,31 @@
-# Lossless Text Compression with SmolLM2 and Domain Fine-Tuning
+# <img src="project_ui/public/favicon.png" alt="textleek mascot" width="48" height="48"> textleek
 
-This CS372 project uses SmolLM2-135M next-token predictions and integer arithmetic coding to compress UTF-8 text into binary archives and recover the original bytes. Three Jupyter notebooks demonstrate a base-model codec, train independent science and books specialists, and compare their actual compression results against one another and gzip.
+**Language models. Smaller text.**
+
+textleek is a lossless text-compression web application built with React, Python, and SmolLM2-135M. Upload UTF-8 text, choose General, Books, or Science, and download a verified `.leek` archive. Upload the archive to restore the original bytes exactly. This CS372 project also includes three notebooks for the baseline codec, domain fine-tuning, and comparison against gzip.
+
+With the environment and saved models already installed, start the complete app from the project root:
+
+```powershell
+.\start_local.ps1
+```
+
+Open **http://127.0.0.1:8000**. See [Quick Start](#quick-start) for first-time setup.
+
+## Screenshots
+
+The desktop interface after restoring a `.leek` archive with the Books model and verifying exact byte recovery:
+
+![textleek desktop interface showing archive upload, automatic model detection, verified recovery, and a download button](docs/local_app_desktop.png)
+
+<details>
+<summary>View the mobile layout</summary>
+
+<img src="docs/local_app_mobile.png" alt="textleek mobile interface showing the archive restoration workflow and verified result" width="390">
+
+</details>
+
+These screenshots are from the December 5, 2026 browser validation. The 36-byte sample expands to a 652-byte archive because metadata outweighs compression on tiny inputs; it demonstrates recovery rather than compression savings. See [Evaluation](#evaluation) for the document benchmark.
 
 ## What it Does
 
@@ -54,6 +79,25 @@ The experimental archive consists of the `NLAC1` format marker, a four-byte big-
 A receiver must already have the matching checkpoint, tokenizer, codec, and numerical environment. Checkpoint hashes identify the local inference files; checksums detect reconstruction errors. This prototype does not promise portability across hardware or library versions. Payload-only, full-archive, and archive-plus-model measurements describe different storage assumptions.
 
 ## Quick Start
+
+### Start the website
+
+On this computer, run in PowerShell:
+
+```powershell
+cd C:\Users\Marcus\VS_Projects\CS372_Project
+.\start_local.ps1
+```
+
+Open **http://127.0.0.1:8000** and keep the terminal open. Press **Ctrl+C** to stop. You do not need to start Jupyter or run a notebook each time.
+
+For a fresh checkout, prepare these dependencies first:
+
+- **Python 3.11 or 3.12** and the packages in `requirements.txt`, installed using the commands below.
+- **Node.js with npm**, compatible with Vite's declared Node requirement: `^20.19.0 || >=22.12.0`.
+- **All three model checkpoints and their tokenizers**: baseline, Books, and Science. Large weight files are excluded from Git; obtain matching checkpoints or generate them with the notebooks. Update the paths in [selected_models.json](docs/experiments/domain_gpu_lr_v1/selected_models.json) when moving the project.
+
+The launcher installs frontend dependencies with `npm ci` when `project_ui/node_modules` is missing, builds React, and serves the UI and API together. No additional Python web framework is required. Website inference runs on CPU; CUDA is needed for the fine-tuning notebook, not for starting the site.
 
 ### 1. Prepare Python and Jupyter
 
