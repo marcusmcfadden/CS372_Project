@@ -8,7 +8,7 @@ Marcus McFadden rebuilt fine-tuning for the CUDA GPU learning-rate study, ran th
 
 ## AI assistance
 
-All three working notebooks disclose that their implementation and explanatory text were generated with OpenAI ChatGPT/Codex for CS372 Project. Codex also assisted with the fine-tuning rebuild, comparison settings changes, diagnosis of missing checkpoint weights, interpretation of saved results, and README and attribution updates. Human authors directed the work and ran the recorded training and comparison experiments. AI assistance does not replace the authors' responsibility to review and understand the implementation.
+All three working notebooks disclose that their implementation and explanatory text were generated with OpenAI ChatGPT/Codex for CS372 Project. Codex also assisted with the fine-tuning rebuild, comparison settings changes, diagnosis of missing checkpoint weights, interpretation of saved results, the edge-case analysis, and README and attribution updates. Codex also extracted the unchanged notebook codec into `src/codec.py`, implemented the local Python job server and launcher, connected the React UI to uploads/status/downloads, and added real-model HTTP integration checks. The UI concept was supplied by Marcus. Human authors directed the work and ran the recorded training and comparison experiments. AI assistance does not replace the authors' responsibility to review and understand the implementation.
 
 This record is based on notebook disclosures, local project artifacts, and the authors' account of their work. It does not claim a complete prompt history or independently verified line-by-line authorship.
 

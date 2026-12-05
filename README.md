@@ -8,15 +8,15 @@ The project investigates whether adapting a small language model to a text domai
 
 ### Functionality in a deployed workflow
 
-The current implementation runs through Jupyter notebooks. The following describes how its existing functionality would support a deployed file-compression service; it does not imply that a hosted service or upload interface is currently available.
+The project includes Jupyter experiment notebooks and a local web application. `project_ui/` provides the React interface; `src/server.py` serves the built UI and runs the codec in background jobs on this computer. A public hosted service is not provided.
 
-A user selects a UTF-8 text file and a compression model: the original SmolLM2 baseline, the books specialist, or the science specialist. The service tokenizes the complete text, predicts token probabilities, and applies arithmetic coding to create a downloadable `.leek` archive. A comparison option processes the same file with all three models and reports archive size, space savings, processing time, and exact-recovery status, helping the user choose a model based on measured results for that file. The experiment's validation-selected checkpoints provide the default specialists; they are not automatically the best compressors for every input.
+A user selects a UTF-8 text file and a compression model: the original SmolLM2 baseline, the books specialist, or the science specialist. The local service tokenizes the complete text, predicts token probabilities, and applies arithmetic coding to create a downloadable `.leek` archive. The web app processes one selected model per job and reports archive size, space savings, processing time, and exact-recovery status. The comparison notebook separately processes the same file with all three models and a gzip reference. The experiment's validation-selected checkpoints provide the default specialists; they are not automatically the best compressors for every input.
 
 To restore a file, the user supplies its `.leek` archive. The decoding system uses the matching model and tokenizer to reconstruct the token sequence, converts it back to UTF-8, and verifies the recovered byte count and SHA-256 checksum. A successful recovery preserves the original text bytes, including line endings and any UTF-8 byte-order mark. The archive records the model identity, numerical environment, and coding settings required for recovery. The notebook's optional independent-decoding cell demonstrates this operation without supplying the original text.
 
 The deployment must make the matching checkpoints, tokenizer files, and compatible inference environment available to the decoder. Model weights are shared infrastructure and are not included in each `.leek` archive. This makes the approach most relevant when sender and receiver already share the models or can reuse them across many files. For a single short transfer that also requires distributing hundreds of megabytes of weights, the total storage cost exceeds the archive savings.
 
-The supported input is valid UTF-8 text. Current inference runs sequentially on CPU, so larger files take substantially longer than conventional gzip compression. A deployed interface would need to expose processing progress and completion status. Upload handling, background-job infrastructure, user accounts, and hosting are outside the current notebook implementation; the implemented core is local compression, verified recovery, and model comparison.
+The supported input is valid UTF-8 text. Current inference runs sequentially on CPU, so larger files take substantially longer than conventional gzip compression. The local interface exposes upload, queued/running stage, completion, error, and download states. Text inputs are limited to 64 KiB and 16,384 tokens; archives to 2 MiB. The Python service binds only to `127.0.0.1` and processes one job at a time. Temporary uploads/results stay in memory; completed results expire after one hour when accessed, may be evicted after newer jobs, and disappear when the server stops. User accounts and public hosting are outside this local deployment.
 
 ### Project files
 
@@ -27,10 +27,14 @@ The supported input is valid UTF-8 text. Current inference runs sequentially on 
 | [comparison.ipynb](notebooks/comparison.ipynb)                     | Local three-model comparison, exact-byte verification, gzip reference, and exported results.                                                            |
 | `data/inputs/Bronckhorst.txt`                                     | Default comparison input: Rudyard Kipling's "The Bronckhorst Divorce-Case" (fiction), as identified in the file header. Download source and held-out status: **[TODO]**.                                                                        |
 | `data/inputs/Harry Potter and the Sorcerer's Stone.txt`           | Additional supplied text. No compression results for this file appear in the supplied notebook outputs. Provenance and permitted use: **[TODO]**. |
+| `project_ui/` | React interface connected to the local codec API. |
+| `src/codec.py`, `src/server.py` | Unchanged notebook codec definitions and local web/job server. |
+| `start_local.ps1` | Build the interface and launch the complete local app. |
+| `tests/test_local_app.py` | Real-model HTTP round-trip and error-handling checks. |
 | `environment.yml`                                               | Conda environment specification with Python 3.11, dependency constraints, and backend settings.                                                                                              |
 | `SETUP.md`                                                      | Windows environment, notebook kernel, and CUDA installation instructions.                                                                                                     |
 | `ATTRIBUTION.md`                                                | AI-assistance disclosure, team responsibilities, model/dataset/library references, and unresolved provenance items.                                                                              |
-| `data/`, `docs/`, `models/`, `src/`, `videos/`          | Contain corpus caches, experiment logs and charts, model configurations, and visual assets; implementation lives in the notebooks. Large model weights remain local.                                                               |
+| `data/`, `docs/`, `models/`, `src/`, `videos/`          | Contain corpus caches, experiment logs and charts, model configurations, and visual assets; experiment workflows live in notebooks; the local app uses `src/` and `project_ui/`. Large model weights remain local.                                                               |
 
 ### How prediction becomes compression
 
@@ -69,6 +73,20 @@ Select the **CS372 Compression** kernel, or select the project's `.venv` Python 
 The first model and corpus downloads require internet access. Plan for several GB of disk and a few GB of available RAM/VRAM. The codec uses CPU inference; the current fine-tuning notebook requires a CUDA GPU. The recorded study used an NVIDIA GeForce RTX 4070 Laptop GPU with BF16, Python 3.12.10, and PyTorch 2.14.1+cu130. See [SETUP.md](SETUP.md) for CUDA installation instructions; The current workstation reports an Intel Core i7-12700H CPU and 31.64 GiB usable system RAM; these were inspected after the run rather than recorded in its metadata. GPU VRAM capacity was not recorded.
 
 After running a notebook's installation cell, restart its kernel before continuing. The notebooks set `USE_TORCH=1`, `USE_TF=0`, and `USE_FLAX=0` before Transformers imports to avoid unrelated TensorFlow/JAX backend conflicts. The comparison notebook's `%pip install` line is commented out; the environment command above supplies its dependencies.
+
+### Run the local web application
+
+With the project Python environment, Node.js/npm, and saved model checkpoints available, run from the repository root:
+
+```powershell
+.\start_local.ps1
+```
+
+Open **http://127.0.0.1:8000**. Select a `.txt` file and General, Books, or Science, then compress and download the verified `.leek` archive. Switch to Decompress and upload that archive; its matching model is detected automatically. Keep the server terminal open and press Ctrl+C to stop it. Tiny inputs may expand because of metadata.
+
+The launcher builds the UI and starts the Python server. After building once, you can start the existing build directly with `.\.venv\Scripts\python.exe src/server.py`. No additional Python packages beyond `requirements.txt` are needed. Model selections come from `docs/experiments/domain_gpu_lr_v1/selected_models.json`; update absolute paths if moving the project. See [project_ui/README.md](project_ui/README.md) for limits, retention, and frontend development instructions.
+
+Real-model HTTP integration checks are available with `.\.venv\Scripts\python.exe tests/test_local_app.py`. They exercise all three model round trips and compatibility with an existing notebook archive. The `.leek` framing and deterministic CPU settings are unchanged from the notebook codec. Local validation on December 5, 2026 passed all four HTTP test groups with real checkpoints and a browser upload/compress/download/restore cycle. See [validation record](docs/local_app_browser_check.json), [desktop screenshot](docs/local_app_desktop.png), and [mobile screenshot](docs/local_app_mobile.png).
 
 ### 2. Run the baseline codec
 
@@ -141,6 +159,14 @@ Outputs are saved under `docs/comparisons/<safe-name>_<hash-prefix>_block256/`:
 | `reference.txt.gz`                                  | Verified gzip reference stream.                                        |
 
 Rerunning the same output directory replaces result files. Start with a few hundred words: decoding requires one sequential neural prediction per token, and the file is never silently truncated. The optional `RUN_INDEPENDENT_DECODE` cell demonstrates decoding without the source text or comparison results.
+
+### Optional edge-case analysis
+
+In `comparison.ipynb`, section **5a. Edge-case analysis** exercises the model-backed codec after its definitions and loading helpers. Set `RUN_EDGE_CASE_ANALYSIS = True`; `EDGE_CASE_MODELS = ["baseline"]` is the default. You can add `fiction` and `science` to repeat the probes on those checkpoints. Run sections 1?5 first; the main comparison does not need to run again.
+
+Nine synthetic cases cover empty text, one character, whitespace/CRLF, multilingual Unicode, equal-length repeated/random ASCII, and exactly 255, 256, and 257 tokens at the default block size. The boundary texts are checked against the tokenizer before testing. Each `.leek` archive is read back from disk and the recovered bytes are compared directly with its synthetic input.
+
+Results, timings, chart, and interpretation are exported to [docs/edge_cases/domain_gpu_lr_v1_block256/](docs/edge_cases/domain_gpu_lr_v1_block256/). The generated `discussion.md` explains measured archive overhead, predictability, and context-reset behavior, and distinguishes size expansion from recovery failure. The baseline run passed all nine exact-byte recovery checks. From equal 128-byte inputs, repeated ASCII used 6 payload bytes and seeded random ASCII used 103; full archives were 644 and 742 bytes because metadata dominates short inputs. All three context-boundary cases recovered exactly. These are synthetic robustness probes, not final held-out domain scores or comprehensive out-of-distribution evaluation.
 
 ### Troubleshooting
 
@@ -267,7 +293,7 @@ Responsibilities were divided as follows:
 | Team member     | Contributions                                                                                                |
 | --------------- | ------------------------------------------------------------------------------------------------------------ |
 | Paul Hletko     | Developed the initial baseline compression, fine-tuning, and comparison notebooks; selected SmolLM2-135M and sourced books for validation; established the initial workflow for token prediction, arithmetic-coded archives, and exact text recovery; implemented the original domain-training and three-model comparison functionality, including compressed-size measurements, runtime reporting, and a gzip reference, providing the foundation for the later GPU study and comparison updates. |
-| Marcus McFadden | Rebuilt the fine-tuning notebook for CUDA GPU training with independent science/books learning-rate searches, validation-based checkpoint selection, and experiment exports; updated comparison with explicit input-file selection and automatic loading of selected checkpoints; debugged reproducibility and environment issues, executed training and the latest compression comparison, and maintained the README and dependency specifications.                                                                                     |
+| Marcus McFadden | Rebuilt the fine-tuning notebook for CUDA GPU training with independent science/books learning-rate searches, validation-based checkpoint selection, and experiment exports; updated comparison with explicit input-file selection and automatic loading of selected checkpoints; debugged reproducibility and environment issues, executed training and the latest compression comparison, connected the React interface to a local Python job server for verified archive uploads/downloads and restoration, and maintained the README and dependency specifications.                                                                                     |
 
 ### AI assistance and source attribution
 

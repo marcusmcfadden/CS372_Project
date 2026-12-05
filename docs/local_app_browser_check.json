@@ -1,0 +1,26 @@
+{
+  "checks": [
+    "browser_file_upload",
+    "books_compression_and_download",
+    "archive_model_auto_detection",
+    "browser_restoration_exact_bytes",
+    "mobile_no_overflow",
+    "no_uncaught_browser_exceptions"
+  ],
+  "input_bytes": 36,
+  "archive_bytes": 652,
+  "status": "passed",
+  "validated_date": "2026-12-05",
+  "backend_checks": {
+    "test_command": ".venv/Scripts/python.exe tests/test_local_app.py",
+    "test_groups": 4,
+    "status": "passed",
+    "models": [
+      "baseline",
+      "fiction",
+      "science"
+    ],
+    "existing_notebook_archive_compatibility": "passed"
+  },
+  "codec_definitions_match_notebook_ast": true
+}

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Technical details · textleek</title>
+  <style>
+    :root{font-family:Inter,system-ui,sans-serif;color:#252c2d;background:#faf9f6;line-height:1.75}body{max-width:720px;margin:64px auto;padding:0 24px 48px}h1,h2{line-height:1.3;letter-spacing:-.5px}h1{font-size:32px}h2{font-size:20px;margin-top:32px}p,li{color:#59646a}a{color:#07594e;text-underline-offset:3px}code{font-size:.95em}aside{padding:16px 20px;border:1px solid #d7dfda;border-radius:10px;background:#fff}a:focus-visible{outline:3px solid #60cbb6;outline-offset:4px}
+  </style>
+</head>
+<body>
+  <a href="./">← textleek workspace</a>
+  <h1>Technical details</h1>
+  <aside>This local application connects to a Python codec on this computer. It compresses UTF-8 text, downloads .leek archives, and restores the original bytes with the matching model.</aside>
+  <h2>Language model predictions and arithmetic coding</h2>
+  <p>The codec uses a language model to predict the next piece of text. Arithmetic coding uses those probabilities to encode predictable text with fewer bits. Compression may take several minutes, and very small files may get larger.</p>
+  <h2>Inputs and model selection</h2>
+  <p>The input is a UTF-8 <code>.txt</code> file. The interface offers General (base SmolLM2), Books (book text), and Science (scientific abstracts). The Python server loads the saved local baseline or validation-selected specialist. During restoration, the archive identifies the required model automatically.</p>
+  <h2>Archives and exact recovery</h2>
+  <p>The archive extension is <code>.leek</code>. Restoration requires the matching model and a compatible runtime to reproduce predictions and recover the original bytes exactly. The archive retains the notebook codec's NLAC1 binary framing. The server checks the model identity, runtime, and recovery checksum; compression also includes an exact-byte round-trip verification before download.</p>
+  <h2>Current processing and file retention</h2>
+  <p>Files are sent to the Python server at the local address on this computer. Jobs run one at a time on CPU. Text input is limited to 64 KiB and 16,384 tokens; archive uploads are limited to 2 MiB, with the same restored-size and token-count bounds.</p>
+  <p>Temporary inputs and outputs are held in server memory, not saved as upload files. Completed results expire after one hour when the store is next accessed, may be evicted after newer jobs, and disappear when the server stops. Download your result before leaving the page. The server is bound to the local loopback address; this is a local demo, not a hosted public service.</p>
+</body>
+</html>

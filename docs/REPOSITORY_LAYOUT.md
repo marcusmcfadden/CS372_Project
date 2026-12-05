@@ -1,9 +1,11 @@
 # Repository layout
 
-- `src/`: source code outside notebooks (currently none).
+- `src/`: reusable notebook codec and the local Python web/job server.
 - `data/inputs/`: text files used as compression inputs.
 - `data/<RUN_NAME>/`: dataset manifests, cached documents, split summaries, and source records.
 - `models/`: baseline and trained checkpoints, tokenizer/configuration files, and training summaries.
+- `project_ui/`: React interface, Vite configuration, and local-app instructions.
+- `tests/`: real-model local HTTP integration checks.
 - `notebooks/`: baseline compression, GPU fine-tuning study, and model comparison notebooks.
 - `videos/`: demo and technical walkthrough videos (add when recorded).
 - `docs/experiments/<RUN_NAME>/`: experiment settings, training histories, learning curves, and learning-rate search results.

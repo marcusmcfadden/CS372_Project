@@ -1,0 +1,161 @@
+{
+  "run_name": "domain_gpu_lr_v1",
+  "block_tokens": 256,
+  "seed": 372,
+  "runtime": {
+    "python": "3.12.10",
+    "torch": "2.14.1+cu130",
+    "transformers": "4.57.1",
+    "tokenizers": "0.22.2",
+    "numpy": "1.26.4",
+    "machine": "AMD64",
+    "system": "Windows",
+    "device": "cpu",
+    "dtype": "float32",
+    "attention": "eager",
+    "threads": 1,
+    "mkldnn": false
+  },
+  "model_identities": {
+    "baseline": {
+      "label": "baseline",
+      "files_sha256": "a197488ddd2afb5be41bdc80a5793cd3b58cf22c730a7a4129428bb2bf1d36c8"
+    }
+  },
+  "synthetic_inputs": {
+    "empty": "",
+    "one_character": "a",
+    "whitespace_crlf": "  \t\r\n\r\nline with trailing spaces  \r\n\t\n",
+    "unicode": "Café naïve — 中文 日本語 مرحبا 😀\n",
+    "repeated_ascii": " a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a",
+    "seeded_random_ascii": "hT 1VxpfHnT5DBMGVnBi8LtpxdiJttV nBj2xYZ sQKV5n cTrrKjqqk7ZD55YNUKm8cTIuhF9gcX1J7ydItJsfMEIFgE2lWlSjfLpyxlCBQhSHfoB3KzGAKeX8zkPcP"
+  },
+  "results": [
+    {
+      "model": "baseline",
+      "case": "empty",
+      "input_bytes": 0,
+      "tokens": 0,
+      "expected_tokens": null,
+      "payload_bytes": 1,
+      "archive_bytes": 636,
+      "archive_ratio": null,
+      "encode_seconds": 0.0034274000208824873,
+      "decode_seconds": 0.00044280002475716174,
+      "exact_recovery": true,
+      "error": null
+    },
+    {
+      "model": "baseline",
+      "case": "one_character",
+      "input_bytes": 1,
+      "tokens": 1,
+      "expected_tokens": null,
+      "payload_bytes": 2,
+      "archive_bytes": 637,
+      "archive_ratio": 637.0,
+      "encode_seconds": 0.06957670001429506,
+      "decode_seconds": 0.06893869998748414,
+      "exact_recovery": true,
+      "error": null
+    },
+    {
+      "model": "baseline",
+      "case": "whitespace_crlf",
+      "input_bytes": 38,
+      "tokens": 11,
+      "expected_tokens": null,
+      "payload_bytes": 12,
+      "archive_bytes": 649,
+      "archive_ratio": 17.07894736842105,
+      "encode_seconds": 0.750688000000082,
+      "decode_seconds": 0.752596700011054,
+      "exact_recovery": true,
+      "error": null
+    },
+    {
+      "model": "baseline",
+      "case": "unicode",
+      "input_bytes": 50,
+      "tokens": 24,
+      "expected_tokens": null,
+      "payload_bytes": 18,
+      "archive_bytes": 655,
+      "archive_ratio": 13.1,
+      "encode_seconds": 1.626748899987433,
+      "decode_seconds": 1.6517943999788258,
+      "exact_recovery": true,
+      "error": null
+    },
+    {
+      "model": "baseline",
+      "case": "repeated_ascii",
+      "input_bytes": 128,
+      "tokens": 64,
+      "expected_tokens": null,
+      "payload_bytes": 6,
+      "archive_bytes": 644,
+      "archive_ratio": 5.03125,
+      "encode_seconds": 4.455675400007749,
+      "decode_seconds": 4.220779399998719,
+      "exact_recovery": true,
+      "error": null
+    },
+    {
+      "model": "baseline",
+      "case": "seeded_random_ascii",
+      "input_bytes": 128,
+      "tokens": 101,
+      "expected_tokens": null,
+      "payload_bytes": 103,
+      "archive_bytes": 742,
+      "archive_ratio": 5.796875,
+      "encode_seconds": 6.597244200005662,
+      "decode_seconds": 6.644542900001397,
+      "exact_recovery": true,
+      "error": null
+    },
+    {
+      "model": "baseline",
+      "case": "boundary_255_tokens",
+      "input_bytes": 510,
+      "tokens": 255,
+      "expected_tokens": 255,
+      "payload_bytes": 22,
+      "archive_bytes": 661,
+      "archive_ratio": 1.296078431372549,
+      "encode_seconds": 17.92045499998494,
+      "decode_seconds": 18.953808699996443,
+      "exact_recovery": true,
+      "error": null
+    },
+    {
+      "model": "baseline",
+      "case": "boundary_256_tokens",
+      "input_bytes": 512,
+      "tokens": 256,
+      "expected_tokens": 256,
+      "payload_bytes": 22,
+      "archive_bytes": 661,
+      "archive_ratio": 1.291015625,
+      "encode_seconds": 18.829497300001094,
+      "decode_seconds": 18.919664599990938,
+      "exact_recovery": true,
+      "error": null
+    },
+    {
+      "model": "baseline",
+      "case": "boundary_257_tokens",
+      "input_bytes": 514,
+      "tokens": 257,
+      "expected_tokens": 257,
+      "payload_bytes": 24,
+      "archive_bytes": 663,
+      "archive_ratio": 1.2898832684824904,
+      "encode_seconds": 18.74356830000761,
+      "decode_seconds": 18.187524600012694,
+      "exact_recovery": true,
+      "error": null
+    }
+  ]
+}
