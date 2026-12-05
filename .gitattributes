@@ -3,7 +3,7 @@ data/inputs/** -text
 data/**/*.jsonl -text
 *_recovered.txt -text -whitespace
 docs/outputs/recovered.txt -text -whitespace
-*.nlac binary
+*.leek binary
 
 # Exported tables use consistent line endings across Windows and macOS.
 *.csv text eol=lf

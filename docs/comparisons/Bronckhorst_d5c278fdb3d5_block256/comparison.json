@@ -42,7 +42,7 @@
         "files_sha256": "a197488ddd2afb5be41bdc80a5793cd3b58cf22c730a7a4129428bb2bf1d36c8"
       },
       "model_path": "/Users/pqhletko/VSCode/CS372/CS372_Project/notebooks/neural_compression_demo/models/SmolLM2-135M",
-      "archive_path": "/Users/pqhletko/VSCode/CS372/CS372_Project/notebooks/neural_compression_demo/comparisons/Bronckhorst_d5c278fdb3d5_block256/baseline.nlac",
+      "archive_path": "/Users/pqhletko/VSCode/CS372/CS372_Project/notebooks/neural_compression_demo/comparisons/Bronckhorst_d5c278fdb3d5_block256/baseline.leek",
       "payload_reduction_vs_baseline_percent": 0.0,
       "archive_reduction_vs_baseline_percent": 0.0,
       "archive_plus_weights_bytes": 269062976
@@ -71,7 +71,7 @@
         "files_sha256": "da31036fe8c0a2d424f1fb61f29f4f95cbd11889f92629d4c1dbf7af3ecb5264"
       },
       "model_path": "/Users/pqhletko/VSCode/CS372/CS372_Project/notebooks/neural_compression_demo/models/domain_ft_v1_books",
-      "archive_path": "/Users/pqhletko/VSCode/CS372/CS372_Project/notebooks/neural_compression_demo/comparisons/Bronckhorst_d5c278fdb3d5_block256/fiction.nlac",
+      "archive_path": "/Users/pqhletko/VSCode/CS372/CS372_Project/notebooks/neural_compression_demo/comparisons/Bronckhorst_d5c278fdb3d5_block256/fiction.leek",
       "payload_reduction_vs_baseline_percent": 1.1173184357541888,
       "archive_reduction_vs_baseline_percent": 0.8663366336633671,
       "archive_plus_weights_bytes": 538092811
@@ -100,7 +100,7 @@
         "files_sha256": "b48e4a453dcfbd6f428c549984ac4c44486b2d769b4ea2cb992a544f72af7feb"
       },
       "model_path": "/Users/pqhletko/VSCode/CS372/CS372_Project/notebooks/neural_compression_demo/models/domain_ft_v1_science",
-      "archive_path": "/Users/pqhletko/VSCode/CS372/CS372_Project/notebooks/neural_compression_demo/comparisons/Bronckhorst_d5c278fdb3d5_block256/science.nlac",
+      "archive_path": "/Users/pqhletko/VSCode/CS372/CS372_Project/notebooks/neural_compression_demo/comparisons/Bronckhorst_d5c278fdb3d5_block256/science.leek",
       "payload_reduction_vs_baseline_percent": 0.3910614525139633,
       "archive_reduction_vs_baseline_percent": 0.330033003300334,
       "archive_plus_weights_bytes": 538092824

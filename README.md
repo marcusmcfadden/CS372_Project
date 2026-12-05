@@ -4,7 +4,19 @@ This CS372 project uses SmolLM2-135M next-token predictions and integer arithmet
 
 ## What it Does
 
-The project investigates whether adapting a small language model to a text domain improves lossless compression. The baseline notebook downloads and saves the pretrained SmolLM2-135M model, converts its next-token probabilities into integer frequencies, and uses those frequencies to encode text into an `.nlac` archive. The fine-tuning notebook independently trains two copies of the same base model on scientific title/abstract records and older English books. The comparison notebook applies all three local checkpoints to the same input file, decodes each archive, verifies exact byte recovery, and reports payload size, full archive size, runtime, and model storage alongside a gzip reference. Saved GPU-study outputs show improved validation loss for each specialist in its own domain. In the latest Bronckhorst compression run, the books specialist produces a smaller archive than the baseline; the science specialist produces a slightly larger one.
+The project investigates whether adapting a small language model to a text domain improves lossless compression. The baseline notebook downloads and saves the pretrained SmolLM2-135M model, converts its next-token probabilities into integer frequencies, and uses those frequencies to encode text into an `.leek` archive. The fine-tuning notebook independently trains two copies of the same base model on scientific title/abstract records and older English books. The comparison notebook applies all three local checkpoints to the same input file, decodes each archive, verifies exact byte recovery, and reports payload size, full archive size, runtime, and model storage alongside a gzip reference. Saved GPU-study outputs show improved validation loss for each specialist in its own domain. In the latest Bronckhorst compression run, the books specialist produces a smaller archive than the baseline; the science specialist produces a slightly larger one.
+
+### Functionality in a deployed workflow
+
+The current implementation runs through Jupyter notebooks. The following describes how its existing functionality would support a deployed file-compression service; it does not imply that a hosted service or upload interface is currently available.
+
+A user selects a UTF-8 text file and a compression model: the original SmolLM2 baseline, the books specialist, or the science specialist. The service tokenizes the complete text, predicts token probabilities, and applies arithmetic coding to create a downloadable `.leek` archive. A comparison option processes the same file with all three models and reports archive size, space savings, processing time, and exact-recovery status, helping the user choose a model based on measured results for that file. The experiment's validation-selected checkpoints provide the default specialists; they are not automatically the best compressors for every input.
+
+To restore a file, the user supplies its `.leek` archive. The decoding system uses the matching model and tokenizer to reconstruct the token sequence, converts it back to UTF-8, and verifies the recovered byte count and SHA-256 checksum. A successful recovery preserves the original text bytes, including line endings and any UTF-8 byte-order mark. The archive records the model identity, numerical environment, and coding settings required for recovery. The notebook's optional independent-decoding cell demonstrates this operation without supplying the original text.
+
+The deployment must make the matching checkpoints, tokenizer files, and compatible inference environment available to the decoder. Model weights are shared infrastructure and are not included in each `.leek` archive. This makes the approach most relevant when sender and receiver already share the models or can reuse them across many files. For a single short transfer that also requires distributing hundreds of megabytes of weights, the total storage cost exceeds the archive savings.
+
+The supported input is valid UTF-8 text. Current inference runs sequentially on CPU, so larger files take substantially longer than conventional gzip compression. A deployed interface would need to expose processing progress and completion status. Upload handling, background-job infrastructure, user accounts, and hosting are outside the current notebook implementation; the implemented core is local compression, verified recovery, and model comparison.
 
 ### Project files
 
@@ -66,7 +78,7 @@ Defaults resolve paths from the repository root, including when Jupyter starts i
 
 ```text
 models/SmolLM2-135M/
-docs/outputs/message.nlac
+docs/outputs/message.leek
 docs/outputs/recovered.txt
 ```
 
@@ -121,7 +133,7 @@ Outputs are saved under `docs/comparisons/<safe-name>_<hash-prefix>_block256/`:
 
 | Output                                                | Contents                                                               |
 | ----------------------------------------------------- | ---------------------------------------------------------------------- |
-| `baseline.nlac`, `fiction.nlac`, `science.nlac` | Model-specific binary archives.                                        |
+| `baseline.leek`, `fiction.leek`, `science.leek` | Model-specific binary archives.                                        |
 | `<model>_recovered.txt`                             | Reconstructed UTF-8 bytes for each model.                              |
 | `comparison.csv`                                    | Tabular metrics.                                                       |
 | `comparison.json`                                   | Results, input hash, model identities, runtime, and gzip measurements. |
@@ -199,14 +211,14 @@ Loss is token-weighted next-token cross entropy in nats/token; lower is better. 
 
 ### Recorded Bronckhorst compression comparison
 
-All neural rows process the same 11,295-byte, 3,113-token input and pass exact-byte recovery. The block size is 256 tokens. Both specialists are the validation-selected `2e-05` checkpoints.
+All neural rows process the same 11,295-byte, 3,113-token input and pass exact-byte recovery. The block size is 256 tokens. Both specialists are the validation-selected `2e-05` checkpoints. A full comparison rerun on December 4, 2026 verified recovery from all three saved `.leek` archives and passed all 16 arithmetic-coder round-trip checks; the measurements below come from that rerun.
 
 | Predictor | Payload bytes | Full archive bytes | Payload reduction vs. base | Encode seconds | Decode seconds | Exact recovery |
 | --------- | ------------: | -----------------: | -------------------------: | -------------: | -------------: | -------------- |
-| Base | 1,842 | 2,484 | 0.00% | 254.44 | 242.60 | Yes |
-| Books (`fiction`) | 1,786 | 2,427 | 3.04% | 257.20 | 415.98 | Yes |
-| Science | 1,862 | 2,503 | -1.09% | 454.17 | 364.65 | Yes |
-| gzip reference | N/A | 5,207 | N/A | 0.002184 | 0.000885 | Yes |
+| Base | 1,842 | 2,484 | 0.00% | 172.01 | 170.58 | Yes |
+| Books (`fiction`) | 1,786 | 2,427 | 3.04% | 172.00 | 177.53 | Yes |
+| Science | 1,862 | 2,503 | -1.09% | 173.10 | 170.93 | Yes |
+| gzip reference | N/A | 5,207 | N/A | 0.000774 | 0.000384 | Yes |
 
 The books specialist has the smallest archive: 2,427 bytes versus the baseline's 2,484 bytes, a 2.29% reduction (3.04% for payload alone). Science produces a 2,503-byte archive, 0.76% larger than baseline. Improved domain-validation loss therefore does not guarantee improved compression on this particular input. All three neural archives are smaller than gzip under the assumption of a pre-shared model, but take substantially longer to encode and decode.
 
